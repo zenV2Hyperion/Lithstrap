@@ -127,6 +127,7 @@ namespace Bloxstrap
             // or from importing settings
             App.Settings.Load(false);
             App.State.Load(false);
+            App.ApplyReleaseVersion();
             App.FastFlags.Load(false);
 
             if (App.IsStudioVisible)

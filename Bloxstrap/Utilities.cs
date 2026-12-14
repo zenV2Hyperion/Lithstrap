@@ -43,6 +43,28 @@ namespace Bloxstrap
         }
 
         /// <summary>
+        /// Non-throwing GetVersionFromString. Tags arrive from the GitHub API, so
+        /// anything unparseable is treated as "no version" rather than an error.
+        /// </summary>
+        public static bool TryParseVersionString(string? versionStr, out Version? version)
+        {
+            version = null;
+
+            if (string.IsNullOrWhiteSpace(versionStr))
+                return false;
+
+            try
+            {
+                version = GetVersionFromString(versionStr.Trim());
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
         ///
         /// </summary>
         /// <param name="versionStr1"></param>

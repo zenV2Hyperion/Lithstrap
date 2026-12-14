@@ -14,6 +14,12 @@ namespace Bloxstrap.Models.Persistable
 
         public string? LastPage {  get; set; } = null!;
 
+        /// <summary>
+        /// Tag of the release the last auto-update installed, e.g. "v1.4.2".
+        /// App.Version reports this when it is newer than the assembly version.
+        /// </summary>
+        public string? ReleaseVersion { get; set; } = null;
+
         public bool ForceReinstall { get; set; } = false;
 
         public WindowState SettingsWindow { get; set; } = new();

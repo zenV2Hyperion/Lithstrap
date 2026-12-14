@@ -18,11 +18,13 @@ namespace Bloxstrap
 #else
         public const string ProjectName = "Lithstrap";
 #endif
-        public const string ProjectOwner = "lithstrap";
-        public const string ProjectRepository = "lithstrap/lithstrap";
-        public const string ProjectDownloadLink = "https://github.com/lithstrap/lithstrap/releases";
+        public const string ProjectOwner = "zenV2Hyperion";
+        public const string ProjectRepository = "zenV2Hyperion/Lithstrap";
+        public const string ProjectRepositoryLink = "https://github.com/zenV2Hyperion/Lithstrap";
+        public const string ProjectDownloadLink = "https://github.com/zenV2Hyperion/Lithstrap/releases/latest";
         public const string ProjectHelpLink = "https://github.com/bloxstraplabs/bloxstrap/wiki";
-        public const string ProjectSupportLink = "https://github.com/lithstrap/lithstrap/issues/new";
+        public const string ProjectSupportLink = "https://github.com/zenV2Hyperion/Lithstrap/issues/new";
+        public const string ProjectDiscordLink = "https://discord.gg/projectlithium";
         public const string ProjectRemoteDataLink = "https://config.fishstrap.app/v1/Data.json";
 
         public const string RobloxPlayerAppName = "RobloxPlayerBeta.exe";
@@ -37,7 +39,35 @@ namespace Bloxstrap
 
         public static BuildMetadataAttribute BuildMetadata = Assembly.GetExecutingAssembly().GetCustomAttribute<BuildMetadataAttribute>()!;
 
-        public static string Version = Assembly.GetExecutingAssembly().GetName().Version!.ToString()[..^2];
+        public static string Version { get; private set; } = Assembly.GetExecutingAssembly().GetName().Version!.ToString()[..^2];
+
+        /// <summary>
+        /// The release tag is the version the user is actually running. A local
+        /// build lags behind its own tag, and a release cut from an unstamped
+        /// branch would otherwise keep reporting the assembly version forever.
+        /// </summary>
+        public static void ApplyReleaseVersion()
+        {
+            const string LOG_IDENT = "App::ApplyReleaseVersion";
+
+            string? tag = State.Prop.ReleaseVersion;
+
+            // App.Version shadows System.Version inside this class, so the type
+            // has to be spelled out.
+            if (string.IsNullOrWhiteSpace(tag) || !Utilities.TryParseVersionString(tag, out System.Version? released))
+                return;
+
+            System.Version? local;
+            try { local = Utilities.GetVersionFromString(Version); }
+            catch { local = null; }
+
+            if (local is not null && released!.CompareTo(local) <= 0)
+                return;
+
+            Version = released!.ToString();
+
+            Logger.WriteLine(LOG_IDENT, $"Reporting {Version}, taken from release {tag}");
+        }
 
         public static Bootstrapper? Bootstrapper { get; set; } = null!;
 
@@ -335,6 +365,7 @@ namespace Bloxstrap
 
                 State.Load();
                 RobloxState.Load();
+                ApplyReleaseVersion();
                 FastFlags.Load();
                 GlobalSettings.Load();
 

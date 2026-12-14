@@ -419,6 +419,21 @@ Would you like to upgrade your currently installed version?</value>
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Special Thanks</value>
   </data>
+  <data name="Menu.About.CheckForUpdates" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="Menu.About.UpdateAvailable" xml:space="preserve">
+    <value>Version {0} is available.</value>
+  </data>
+  <data name="Menu.About.UpdateChecked" xml:space="preserve">
+    <value>You are on the latest version.</value>
+  </data>
+  <data name="Menu.About.UpdateChecking" xml:space="preserve">
+    <value>Checking...</value>
+  </data>
+  <data name="Menu.About.UpdateFailed" xml:space="preserve">
+    <value>Could not reach GitHub.</value>
+  </data>
   <data name="Menu.About.Description" xml:space="preserve">
     <value>A bootstrapper for Roblox.</value>
   </data>

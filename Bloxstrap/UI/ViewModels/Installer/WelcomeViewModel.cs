@@ -5,8 +5,8 @@ namespace Bloxstrap.UI.ViewModels.Installer
         // formatting is done here instead of in xaml, it's just a bit easier
         public string MainText => String.Format(
             Strings.Installer_Welcome_MainText,
-            "[github.com/lithstrap/lithstrap](https://github.com/lithstrap/lithstrap)",
-            "[discord.gg/ojailbreaks](https://discord.gg/ojailbreaks)"
+            "[github.com/zenV2Hyperion/Lithstrap](https://github.com/zenV2Hyperion/Lithstrap)",
+            "[discord.gg/projectlithium](https://discord.gg/projectlithium)"
         );
 
         public bool CanContinue { get; set; } = false;

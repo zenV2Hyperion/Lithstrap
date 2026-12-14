@@ -7,8 +7,12 @@
     <UseWPF>true</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <ApplicationIcon>Lithstrap.ico</ApplicationIcon>
-    <Version>1.0.0</Version>
-    <FileVersion>1.0.0</FileVersion>
+    <!-- Release builds pass -p:LithstrapVersion=<tag>; everything else falls
+         back to 1.0.0 so a plain `dotnet build` still works. -->
+    <Version Condition="'$(LithstrapVersion)' == ''">1.0.0</Version>
+    <Version Condition="'$(LithstrapVersion)' != ''">$(LithstrapVersion)</Version>
+    <FileVersion>$(Version)</FileVersion>
+    <AssemblyVersion>$(Version)</AssemblyVersion>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>

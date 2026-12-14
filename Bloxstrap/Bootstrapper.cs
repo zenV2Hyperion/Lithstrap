@@ -1073,7 +1073,17 @@ namespace Bloxstrap
 
                 File.Copy(Paths.Process, downloadLocation, true);
 #else
-                var asset = releaseInfo.Assets![0];
+                // Releases carry the bootstrapper itself; anything else in the
+                // asset list (source zips, checksums) is not runnable.
+                var asset = releaseInfo.Assets?.FirstOrDefault(
+                    x => x.Name.Equals($"{App.ProjectName}.exe", StringComparison.OrdinalIgnoreCase))
+                    ?? releaseInfo.Assets?.FirstOrDefault();
+
+                if (asset is null)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, $"Release {releaseInfo.TagName} has no downloadable asset");
+                    return false;
+                }
 
                 string downloadLocation = Path.Combine(Paths.TempUpdates, asset.Name);
 
@@ -1082,12 +1092,7 @@ namespace Bloxstrap
                 App.Logger.WriteLine(LOG_IDENT, $"Downloading {releaseInfo.TagName}...");
 
                 if (!File.Exists(downloadLocation))
-                {
-                    var response = await App.HttpClient.GetAsync(asset.BrowserDownloadUrl);
-
-                    await using var fileStream = new FileStream(downloadLocation, FileMode.OpenOrCreate, FileAccess.Write);
-                    await response.Content.CopyToAsync(fileStream);
-                }
+                    await DownloadAsset(asset.BrowserDownloadUrl, downloadLocation);
 #endif
 
                 App.Logger.WriteLine(LOG_IDENT, $"Starting {version}...");
@@ -1109,6 +1114,12 @@ namespace Bloxstrap
 
                 App.Settings.Save();
 
+                // Written only once the new binary is on disk and about to run.
+                // Saving it earlier would leave a failed download reporting a
+                // version it never installed, which then blocks every retry.
+                App.State.Prop.ReleaseVersion = version;
+                App.State.Save();
+
                 new InterProcessLock("AutoUpdater");
 
                 Process.Start(startInfo);
@@ -1129,6 +1140,51 @@ namespace Bloxstrap
             }
 
             return false;
+        }
+
+        /// <summary>
+        /// Streams a release asset to disk. The body lands in a .part file and is
+        /// only moved into place once it is complete, so an interrupted or
+        /// truncated download can never be mistaken for an installed update.
+        /// </summary>
+        private static async Task DownloadAsset(string url, string destination)
+        {
+            const string LOG_IDENT = "Bootstrapper::DownloadAsset";
+
+            string partial = destination + ".part";
+
+            if (File.Exists(partial))
+                File.Delete(partial);
+
+            using var response = await App.HttpClient.GetAsync(url, HttpCompletionOption.ResponseHeadersRead);
+
+            response.EnsureSuccessStatusCode();
+
+            long? expected = response.Content.Headers.ContentLength;
+
+            await using (var source = await response.Content.ReadAsStreamAsync())
+            await using (var target = new FileStream(partial, FileMode.Create, FileAccess.Write, FileShare.None, 81920, true))
+            {
+                await source.CopyToAsync(target);
+            }
+
+            long written = new FileInfo(partial).Length;
+
+            if (expected is not null && written != expected)
+            {
+                File.Delete(partial);
+                throw new IOException($"Downloaded {written} bytes, expected {expected}");
+            }
+
+            if (written == 0)
+            {
+                File.Delete(partial);
+                throw new IOException("Downloaded asset is empty");
+            }
+
+            App.Logger.WriteLine(LOG_IDENT, $"Downloaded {written:N0} bytes to {Path.GetFileName(destination)}");
+
+            File.Move(partial, destination, true);
         }
         #endregion
 

@@ -1,17 +1,75 @@
-﻿using System.Windows;
+﻿using CommunityToolkit.Mvvm.Input;
+using System.Windows;
+using System.Windows.Input;
 
 namespace Bloxstrap.UI.ViewModels.About
 {
     public class AboutViewModel : NotifyPropertyChangedViewModel
     {
+        private string _updateStatus = "";
+        private bool _isCheckingForUpdates;
+
         public string Version => string.Format(Strings.Menu_About_Version, App.Version);
 
         public BuildMetadataAttribute BuildMetadata => App.BuildMetadata;
-            
+
         public string BuildTimestamp => BuildMetadata.Timestamp.ToFriendlyString();
         public string BuildCommitHashUrl => $"https://github.com/{App.ProjectRepository}/commit/{BuildMetadata.CommitHash}";
 
         public Visibility BuildInformationVisibility => App.IsProductionBuild ? Visibility.Collapsed : Visibility.Visible;
         public Visibility BuildCommitVisibility => App.IsActionBuild ? Visibility.Visible : Visibility.Collapsed;
+
+        public ICommand CheckForUpdatesCommand => new RelayCommand(CheckForUpdates);
+
+        public string UpdateStatus
+        {
+            get => _updateStatus;
+            private set
+            {
+                _updateStatus = value;
+                OnPropertyChanged(nameof(UpdateStatus));
+                OnPropertyChanged(nameof(UpdateStatusVisibility));
+            }
+        }
+
+        public Visibility UpdateStatusVisibility =>
+            String.IsNullOrEmpty(_updateStatus) ? Visibility.Collapsed : Visibility.Visible;
+
+        private async void CheckForUpdates()
+        {
+            if (_isCheckingForUpdates)
+                return;
+
+            _isCheckingForUpdates = true;
+            UpdateStatus = Strings.Menu_About_UpdateChecking;
+
+            try
+            {
+                GithubRelease? releaseInfo = await App.GetLatestRelease();
+
+                if (releaseInfo is null)
+                {
+                    UpdateStatus = Strings.Menu_About_UpdateFailed;
+                    return;
+                }
+
+                VersionComparison comparison = Utilities.CompareVersions(App.Version, releaseInfo.TagName);
+
+                UpdateStatus = comparison == VersionComparison.LessThan
+                    ? String.Format(Strings.Menu_About_UpdateAvailable, releaseInfo.TagName)
+                    : Strings.Menu_About_UpdateChecked;
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine("AboutViewModel::CheckForUpdates", "Failed to check for updates");
+                App.Logger.WriteException("AboutViewModel::CheckForUpdates", ex);
+
+                UpdateStatus = Strings.Menu_About_UpdateFailed;
+            }
+            finally
+            {
+                _isCheckingForUpdates = false;
+            }
+        }
     }
 }

@@ -2811,6 +2811,51 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Check for updates.
+        /// </summary>
+        public static string Menu_About_CheckForUpdates {
+            get {
+                return ResourceManager.GetString("Menu.About.CheckForUpdates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version {0} is available..
+        /// </summary>
+        public static string Menu_About_UpdateAvailable {
+            get {
+                return ResourceManager.GetString("Menu.About.UpdateAvailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You are on the latest version..
+        /// </summary>
+        public static string Menu_About_UpdateChecked {
+            get {
+                return ResourceManager.GetString("Menu.About.UpdateChecked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checking....
+        /// </summary>
+        public static string Menu_About_UpdateChecking {
+            get {
+                return ResourceManager.GetString("Menu.About.UpdateChecking", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Could not reach GitHub..
+        /// </summary>
+        public static string Menu_About_UpdateFailed {
+            get {
+                return ResourceManager.GetString("Menu.About.UpdateFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to A Bloxstrap Fork..
         /// </summary>
         public static string Menu_About_Description {
