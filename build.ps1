@@ -88,14 +88,6 @@ Get-ChildItem $publishDir -File | Where-Object { $_.Extension -ne '.pdb' } | For
     Copy-Item $_.FullName $Output -Force
 }
 
-# Setup is the same single-file binary, launched with -install so it opens the
-# wizard even where Lithstrap already lives. Nothing else differs, so it stays
-# exactly one file to distribute.
-$app = Join-Path $Output 'Lithstrap.exe'
-if (Test-Path $app) {
-    Copy-Item $app (Join-Path $Output 'LithstrapSetup.exe') -Force
-}
-
 Write-Host ''
 Write-Host "Lithstrap $Version ($configuration):"
 Get-ChildItem $Output -File | Sort-Object Name | ForEach-Object {

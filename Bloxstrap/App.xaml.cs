@@ -266,11 +266,9 @@ namespace Bloxstrap
             LaunchSettings = new LaunchSettings(e.Args);
 
             // Installer mode is normally inferred from a missing installation.
-            // A setup run asks for it outright - either by argument or by being
-            // the setup binary itself - so an already-installed machine still
-            // sees the wizard (and -quiet still installs unattended).
-            bool setupRun = LaunchSettings.InstallFlag.Active ||
-                Path.GetFileNameWithoutExtension(Paths.Process).Equals("LithstrapSetup", StringComparison.OrdinalIgnoreCase);
+            // -install asks for it outright, so an already-installed machine
+            // still sees the wizard (and -quiet still installs unattended).
+            bool setupRun = LaunchSettings.InstallFlag.Active;
 
             if (setupRun)
             {

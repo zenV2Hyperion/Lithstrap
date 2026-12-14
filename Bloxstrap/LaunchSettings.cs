@@ -46,8 +46,8 @@ namespace Bloxstrap
 
         public LaunchFlag DiscordJoinFlag { get; } = new("discordjoin");
 
-        // LithstrapSetup.exe passes -install so a machine that already holds an
-        // installation still gets the installer UI instead of the bootstrapper.
+        // Lithstrap.exe -install forces the installer UI on a machine that
+        // already holds an installation, instead of opening the launch menu.
         public LaunchFlag InstallFlag { get; } = new("install");
 
 #if DEBUG
