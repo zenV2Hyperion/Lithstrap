@@ -14,6 +14,8 @@ namespace Bloxstrap
     {
         public LaunchFlag MenuFlag                  { get; } = new("preferences,menu,settings");
 
+        public LaunchFlag AboutFlag                 { get; } = new("about");
+
         public LaunchFlag WatcherFlag               { get; } = new("watcher");
 
         public LaunchFlag BackgroundUpdaterFlag     { get; } = new("backgroundupdater");

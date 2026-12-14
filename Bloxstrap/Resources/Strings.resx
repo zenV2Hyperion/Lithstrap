@@ -432,7 +432,7 @@ Would you like to upgrade your currently installed version?</value>
     <value>Checking...</value>
   </data>
   <data name="Menu.About.UpdateFailed" xml:space="preserve">
-    <value>Could not reach GitHub.</value>
+    <value>Unable to check for updates.</value>
   </data>
   <data name="Menu.About.Description" xml:space="preserve">
     <value>A bootstrapper for Roblox.</value>

@@ -1,4 +1,4 @@
-﻿﻿using System.Windows;
+﻿using System.Windows;
 
 using Windows.Win32;
 using Windows.Win32.Foundation;
@@ -48,6 +48,11 @@ namespace Bloxstrap
             {
                 App.Logger.WriteLine(LOG_IDENT, "Opening uninstaller");
                 LaunchUninstaller();
+            }
+            else if (App.LaunchSettings.AboutFlag.Active)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Opening about window");
+                LaunchAbout();
             }
             else if (App.LaunchSettings.MenuFlag.Active)
             {
@@ -214,6 +219,11 @@ namespace Bloxstrap
             dialog.ShowDialog();
 
             ProcessNextAction(dialog.CloseAction);
+        }
+
+        public static void LaunchAbout()
+        {
+            new UI.Elements.About.MainWindow().ShowDialog();
         }
 
         public static void LaunchRoblox(LaunchMode launchMode)

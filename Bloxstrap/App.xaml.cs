@@ -184,6 +184,12 @@ namespace Bloxstrap
 
                 return releaseInfo;
             }
+            catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.NotFound)
+            {
+                // A fork with nothing published yet is not a failure worth a
+                // stack trace in the log.
+                Logger.WriteLine(LOG_IDENT, $"No releases published for {ProjectRepository} yet");
+            }
             catch (Exception ex)
             {
                 Logger.WriteException(LOG_IDENT, ex);

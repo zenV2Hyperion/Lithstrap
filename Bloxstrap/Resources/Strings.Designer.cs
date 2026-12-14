@@ -2847,7 +2847,7 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Could not reach GitHub..
+        ///   Looks up a localized string similar to Unable to check for updates..
         /// </summary>
         public static string Menu_About_UpdateFailed {
             get {
