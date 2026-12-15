@@ -1987,7 +1987,7 @@ Press cancel to go back.</value>
     <value>Close Crash Handler</value>
   </data>
   <data name="Menu.Roblox.CloseCrashHandler.Description" xml:space="preserve">
-    <value>Closes RobloxCrashHandler.exe before launch. It isn't needed to play and holds memory until reboot.</value>
+    <value>Closes RobloxCrashHandler.exe before launch and keeps it closed while you play. It isn't needed to play and holds memory until reboot.</value>
   </data>
   <data name="Menu.Roblox.ConfirmInstance.Title" xml:space="preserve">
     <value>Instance launch confirmation</value>

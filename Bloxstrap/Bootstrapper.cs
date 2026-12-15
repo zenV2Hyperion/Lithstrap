@@ -216,15 +216,8 @@ namespace Bloxstrap
             if (connectionResult is not null)
                 HandleConnectionError(connectionResult);
 
-#if (!DEBUG || DEBUG_UPDATER) && !QA_BUILD
-            if (App.Settings.Prop.CheckForUpdates && !App.LaunchSettings.UpgradeFlag.Active)
-            {
-                bool updatePresent = await CheckForUpdates();
-
-                if (updatePresent)
-                    return;
-            }
-#endif
+            // Updates are picked up in App.OnStartup, before this process was
+            // given a launch mode, so there is nothing to check here.
 
             // ensure only one instance of the bootstrapper is running at the time
             // so that we don't have stuff like two updates happening simultaneously
@@ -937,7 +930,9 @@ namespace Bloxstrap
                     autoclosePids.Add(pid);
             }
 
-            if (App.Settings.Prop.EnableActivityTracking || App.Settings.Prop.EnableWindowManipulation || App.LaunchSettings.TestModeFlag.Active || autoclosePids.Any())
+            // The reaper needs a live process for the session, and the watcher is
+            // the only one that stays up while the game runs.
+            if (App.Settings.Prop.EnableActivityTracking || App.Settings.Prop.EnableWindowManipulation || App.LaunchSettings.TestModeFlag.Active || App.Settings.Prop.CloseCrashHandler || autoclosePids.Any())
             {
                 using var ipl = new InterProcessLock("Watcher", TimeSpan.FromSeconds(5));
 
@@ -1027,170 +1022,6 @@ namespace Bloxstrap
             Dialog?.CloseBootstrapper();
 
             App.SoftTerminate(ErrorCode.ERROR_CANCELLED);
-        }
-        #endregion
-
-        #region App Install
-        private async Task<bool> CheckForUpdates()
-        {
-            const string LOG_IDENT = "Bootstrapper::CheckForUpdates";
-
-            // don't update if there's another instance running (likely running in the background)
-            // i don't like this, but there isn't much better way of doing it /shrug
-            if (Process.GetProcessesByName(App.ProjectName).Length > 1)
-            {
-                App.Logger.WriteLine(LOG_IDENT, $"More than one Bloxstrap instance running, aborting update check");
-                return false;
-            }
-
-            App.Logger.WriteLine(LOG_IDENT, "Checking for updates...");
-
-#if !DEBUG_UPDATER
-            var releaseInfo = await App.GetLatestRelease();
-
-            if (releaseInfo is null)
-                return false;
-
-            var versionComparison = Utilities.CompareVersions(App.Version, releaseInfo.TagName);
-
-            // check if we aren't using a deployed build, so we can update to one if a new version comes out
-            if (App.IsProductionBuild && versionComparison == VersionComparison.Equal || versionComparison == VersionComparison.GreaterThan)
-            {
-                App.Logger.WriteLine(LOG_IDENT, "No updates found");
-                return false;
-            }
-
-            if (Dialog is not null)
-                Dialog.CancelEnabled = false;
-
-            string version = releaseInfo.TagName;
-#else
-            string version = App.Version;
-#endif
-
-            SetStatus(Strings.Bootstrapper_Status_UpgradingBloxstrap);
-
-            try
-            {
-#if DEBUG_UPDATER
-                string downloadLocation = Path.Combine(Paths.TempUpdates, "Bloxstrap.exe");
-
-                Directory.CreateDirectory(Paths.TempUpdates);
-
-                File.Copy(Paths.Process, downloadLocation, true);
-#else
-                // Releases carry the bootstrapper itself; anything else in the
-                // asset list (source zips, checksums) is not runnable.
-                var asset = releaseInfo.Assets?.FirstOrDefault(
-                    x => x.Name.Equals($"{App.ProjectName}.exe", StringComparison.OrdinalIgnoreCase))
-                    ?? releaseInfo.Assets?.FirstOrDefault();
-
-                if (asset is null)
-                {
-                    App.Logger.WriteLine(LOG_IDENT, $"Release {releaseInfo.TagName} has no downloadable asset");
-                    return false;
-                }
-
-                string downloadLocation = Path.Combine(Paths.TempUpdates, asset.Name);
-
-                Directory.CreateDirectory(Paths.TempUpdates);
-
-                App.Logger.WriteLine(LOG_IDENT, $"Downloading {releaseInfo.TagName}...");
-
-                if (!File.Exists(downloadLocation))
-                    await DownloadAsset(asset.BrowserDownloadUrl, downloadLocation);
-#endif
-
-                App.Logger.WriteLine(LOG_IDENT, $"Starting {version}...");
-
-                ProcessStartInfo startInfo = new()
-                {
-                    FileName = downloadLocation,
-                };
-
-                startInfo.ArgumentList.Add("-upgrade");
-
-                foreach (string arg in App.LaunchSettings.Args)
-                    startInfo.ArgumentList.Add(arg);
-
-                if (_launchMode == LaunchMode.Player && !startInfo.ArgumentList.Contains("-player"))
-                    startInfo.ArgumentList.Add("-player");
-                else if (_launchMode == LaunchMode.Studio && !startInfo.ArgumentList.Contains("-studio"))
-                    startInfo.ArgumentList.Add("-studio");
-
-                App.Settings.Save();
-
-                // Written only once the new binary is on disk and about to run.
-                // Saving it earlier would leave a failed download reporting a
-                // version it never installed, which then blocks every retry.
-                App.State.Prop.ReleaseVersion = version;
-                App.State.Save();
-
-                new InterProcessLock("AutoUpdater");
-
-                Process.Start(startInfo);
-
-                return true;
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteLine(LOG_IDENT, "An exception occurred when running the auto-updater");
-                App.Logger.WriteException(LOG_IDENT, ex);
-
-                Frontend.ShowMessageBox(
-                    string.Format(Strings.Bootstrapper_AutoUpdateFailed, version),
-                    MessageBoxImage.Information
-                );
-
-                Utilities.ShellExecute(App.ProjectDownloadLink);
-            }
-
-            return false;
-        }
-
-        /// <summary>
-        /// Streams a release asset to disk. The body lands in a .part file and is
-        /// only moved into place once it is complete, so an interrupted or
-        /// truncated download can never be mistaken for an installed update.
-        /// </summary>
-        private static async Task DownloadAsset(string url, string destination)
-        {
-            const string LOG_IDENT = "Bootstrapper::DownloadAsset";
-
-            string partial = destination + ".part";
-
-            if (File.Exists(partial))
-                File.Delete(partial);
-
-            using var response = await App.HttpClient.GetAsync(url, HttpCompletionOption.ResponseHeadersRead);
-
-            response.EnsureSuccessStatusCode();
-
-            long? expected = response.Content.Headers.ContentLength;
-
-            await using (var source = await response.Content.ReadAsStreamAsync())
-            await using (var target = new FileStream(partial, FileMode.Create, FileAccess.Write, FileShare.None, 81920, true))
-            {
-                await source.CopyToAsync(target);
-            }
-
-            long written = new FileInfo(partial).Length;
-
-            if (expected is not null && written != expected)
-            {
-                File.Delete(partial);
-                throw new IOException($"Downloaded {written} bytes, expected {expected}");
-            }
-
-            if (written == 0)
-            {
-                File.Delete(partial);
-                throw new IOException("Downloaded asset is empty");
-            }
-
-            App.Logger.WriteLine(LOG_IDENT, $"Downloaded {written:N0} bytes to {Path.GetFileName(destination)}");
-
-            File.Move(partial, destination, true);
         }
         #endregion
 
@@ -1311,39 +1142,13 @@ namespace Bloxstrap
 
         // Roblox leaves one crash handler per player behind and only reaps them
         // when it feels like it. They hold the crash dump directory and a few
-        // hundred MB of working set, so they go first, before anything is
-        // installed or launched.
+        // hundred MB of working set, so the leftovers from the last session go
+        // first, before anything is installed or launched. The one the client
+        // spawns at startup is caught by CrashHandlerReaper for the rest of the
+        // session -- this sweep can not see it, because it does not exist yet.
         private static void CloseCrashHandlers()
         {
-            const string LOG_IDENT = "Bootstrapper::CloseCrashHandlers";
-
-            if (!App.Settings.Prop.CloseCrashHandler)
-                return;
-
-            Process[] handlers = Process.GetProcessesByName("RobloxCrashHandler");
-
-            if (handlers.Length == 0)
-                return;
-
-            App.Logger.WriteLine(LOG_IDENT, $"Closing {handlers.Length} crash handler(s)");
-
-            foreach (Process process in handlers)
-            {
-                try
-                {
-                    process.Kill();
-                    process.WaitForExit(5000);
-                }
-                catch (Exception ex)
-                {
-                    App.Logger.WriteLine(LOG_IDENT, $"Failed to close process {process.Id}");
-                    App.Logger.WriteException(LOG_IDENT, ex);
-                }
-                finally
-                {
-                    process.Dispose();
-                }
-            }
+            CrashHandlerReaper.SweepOnce();
         }
 
         // A second launch used to close the first instance with no warning --

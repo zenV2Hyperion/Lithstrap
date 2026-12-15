@@ -117,6 +117,8 @@ namespace Bloxstrap
 
             Logger.WriteLine("App::Terminate", $"Terminating with exit code {exitCodeNum} ({exitCode})");
 
+            Logger.Flush();
+
             Environment.Exit(exitCodeNum);
         }
 
@@ -125,6 +127,8 @@ namespace Bloxstrap
             int exitCodeNum = (int)exitCode;
 
             Logger.WriteLine("App::SoftTerminate", $"Terminating with exit code {exitCodeNum} ({exitCode})");
+
+            Logger.Flush();
 
             Current.Dispatcher.Invoke(() => Current.Shutdown(exitCodeNum));
         }
@@ -392,6 +396,15 @@ namespace Bloxstrap
 
                 if (!LaunchSettings.BypassUpdateCheck)
                     Installer.HandleUpgrade();
+
+                // Every user launch -- menu, deeplink or player -- picks up a
+                // newer release here, before a window or the bootstrapper
+                // exists, so two versions are never open at once.
+                if (Updater.CheckAndApply())
+                {
+                    Terminate();
+                    return;
+                }
 
                 Task.Run(App.RemoteData.LoadData); // ok
 

@@ -113,6 +113,33 @@
 
         public void WriteLine(string identifier, string message) => WriteLine($"[{identifier}] {message}");
 
+        /// <summary>
+        /// The log file is written asynchronously, so a process that exits right
+        /// after logging loses the tail of its own log -- exactly the lines worth
+        /// having when the thing that exited was an updater.
+        /// </summary>
+        public void Flush()
+        {
+            bool acquired = false;
+
+            try
+            {
+                acquired = _semaphore.Wait(1000);
+
+                if (acquired)
+                    _filestream?.Flush();
+            }
+            catch (Exception)
+            {
+                // Shutting down. There is nowhere to report this.
+            }
+            finally
+            {
+                if (acquired)
+                    _semaphore.Release();
+            }
+        }
+
         public void WriteException(string identifier, Exception ex)
         {
             Thread.CurrentThread.CurrentUICulture = CultureInfo.InvariantCulture;

@@ -120,8 +120,14 @@ namespace Bloxstrap
             ActivityWatcher?.Start();
             WindowManipulation?.Start();
 
+            // Lives for exactly as long as the game does, which is exactly what
+            // the crash handler reaper needs.
+            CrashHandlerReaper.Start();
+
             while (Utilities.GetProcessesSafe().Any(x => x.Id == _watcherData.ProcessId))
                 await Task.Delay(1000);
+
+            CrashHandlerReaper.Stop();
 
             AppStorageManager.Apply();
 
@@ -138,6 +144,8 @@ namespace Bloxstrap
         public void Dispose()
         {
             App.Logger.WriteLine("Watcher::Dispose", "Disposing Watcher");
+
+            CrashHandlerReaper.Stop();
 
             _notifyIcon?.Dispose();
             RichPresence?.Dispose();

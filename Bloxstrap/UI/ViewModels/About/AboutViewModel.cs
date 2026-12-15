@@ -55,9 +55,20 @@ namespace Bloxstrap.UI.ViewModels.About
 
                 VersionComparison comparison = Utilities.CompareVersions(App.Version, releaseInfo.TagName);
 
-                UpdateStatus = comparison == VersionComparison.LessThan
-                    ? String.Format(Strings.Menu_About_UpdateAvailable, releaseInfo.TagName)
-                    : Strings.Menu_About_UpdateChecked;
+                if (comparison != VersionComparison.LessThan)
+                {
+                    UpdateStatus = Strings.Menu_About_UpdateChecked;
+                    return;
+                }
+
+                UpdateStatus = String.Format(Strings.Menu_About_UpdateAvailable, releaseInfo.TagName);
+
+                // Not just a notification: the button installs it. Updater starts
+                // the newer build with -upgrade, and this window steps aside.
+                if (Updater.CheckAndApply())
+                    App.Terminate();
+                else
+                    UpdateStatus = Strings.Menu_About_UpdateFailed;
             }
             catch (Exception ex)
             {

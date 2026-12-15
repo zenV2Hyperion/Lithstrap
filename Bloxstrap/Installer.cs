@@ -487,6 +487,17 @@ namespace Bloxstrap
                 }
             }
 
+            // The file on disk is the build the user now has. Recorded from the
+            // file itself, and only after the copy landed, so a failed upgrade
+            // can never report a version it did not install and block retries.
+            string? installedVersion = FileVersionInfo.GetVersionInfo(Paths.Application).ProductVersion;
+
+            if (!String.IsNullOrWhiteSpace(installedVersion))
+            {
+                App.State.Prop.ReleaseVersion = installedVersion;
+                App.State.Save();
+            }
+
             using (var uninstallKey = Registry.CurrentUser.CreateSubKey(App.UninstallKey))
             {
                 uninstallKey.SetValueSafe("DisplayVersion", App.Version);
