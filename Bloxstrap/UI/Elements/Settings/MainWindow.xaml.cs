@@ -167,32 +167,126 @@ namespace Bloxstrap.UI.Elements.Settings
 
         private void BuildSearchIndexAutomatically()
         {
-            _searchIndex = new List<SearchBarItem>();
+            const string LOG_IDENT = "MainWindow::BuildSearchIndexAutomatically";
 
-            var navItems = RootNavigation.Items.OfType<NavigationItem>();
+            var index = new List<SearchBarItem>();
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-            foreach (var item in navItems)
+            foreach (var item in RootNavigation.Items.OfType<NavigationItem>())
             {
-                if (item.PageType == null)
+                Type? pageType = item.PageType;
+
+                // Collapsed items (the fast flag editor) are not reachable, so
+                // sending someone to one would navigate them into a dead page.
+                if (pageType is null || item.Visibility != Visibility.Visible)
                     continue;
 
-                if (Activator.CreateInstance(item.PageType) is Page pageInstance)
-                {
-                    var optionControls = FindLogicalChildren<OptionControl>(pageInstance);
+                string pageName = item.Content as string ?? pageType.Name;
 
-                    foreach (var optionControl in optionControls)
+                if (seen.Add($"page|{pageName}"))
+                {
+                    index.Add(new SearchBarItem
                     {
-                        if (optionControl.Header is string headerText && !string.IsNullOrWhiteSpace(headerText))
-                        {
-                            _searchIndex.Add(new SearchBarItem
-                            {
-                                DisplayName = headerText,
-                                PageType = item.PageType
-                            });
-                        }
-                    }
+                        DisplayName = pageName,
+                        PageName = pageName,
+                        PageType = pageType
+                    });
+                }
+
+                Page? page;
+
+                try
+                {
+                    page = Activator.CreateInstance(pageType) as Page;
+                }
+                catch (Exception ex)
+                {
+                    // One page that cannot be constructed used to take the whole
+                    // index down with it, which left search returning nothing.
+                    App.Logger.WriteLine(LOG_IDENT, $"Could not index {pageType.Name}");
+                    App.Logger.WriteException(LOG_IDENT, ex);
+                    continue;
+                }
+
+                if (page is null)
+                    continue;
+
+                foreach (OptionControl control in FindLogicalChildren<OptionControl>(page))
+                    Add(control.Header);
+
+                // Sections and cards carry headings that are not OptionControls;
+                // they are what people actually search for ("Theme", "Background").
+                foreach (CardExpander expander in FindLogicalChildren<CardExpander>(page))
+                    Add(expander.Header);
+
+                foreach (CardControl card in FindLogicalChildren<CardControl>(page))
+                    Add(card.Header);
+
+                void Add(object? header)
+                {
+                    if (header is not string text || String.IsNullOrWhiteSpace(text))
+                        return;
+
+                    text = text.Trim();
+
+                    if (!seen.Add($"{pageType.FullName}|{text}"))
+                        return;
+
+                    index.Add(new SearchBarItem
+                    {
+                        DisplayName = text,
+                        PageName = pageName,
+                        PageType = pageType
+                    });
                 }
             }
+
+            _searchIndex = index;
+
+            App.Logger.WriteLine(LOG_IDENT, $"Indexed {index.Count} entries");
+        }
+
+        /// <summary>
+        /// Lower is a better match. Exact name beats a prefix, a prefix beats a
+        /// page name, and a page name beats anything that merely contains the query.
+        /// </summary>
+        private static int Rank(SearchBarItem item, string query)
+        {
+            if (item.DisplayName.Equals(query, StringComparison.OrdinalIgnoreCase))
+                return 0;
+
+            if (item.DisplayName.StartsWith(query, StringComparison.OrdinalIgnoreCase))
+                return 1;
+
+            if (item.PageName.StartsWith(query, StringComparison.OrdinalIgnoreCase))
+                return 2;
+
+            if (item.DisplayName.Contains(query, StringComparison.OrdinalIgnoreCase))
+                return 3;
+
+            if (item.PageName.Contains(query, StringComparison.OrdinalIgnoreCase))
+                return 4;
+
+            return -1;
+        }
+
+        private List<SearchBarItem> Match(string query) =>
+            (_searchIndex ?? new List<SearchBarItem>())
+                .Select(item => (item, rank: Rank(item, query)))
+                .Where(x => x.rank >= 0)
+                .OrderBy(x => x.rank)
+                .ThenBy(x => x.item.DisplayName, StringComparer.OrdinalIgnoreCase)
+                .Select(x => x.item)
+                .Take(24)
+                .ToList();
+
+        private void NavigateToMatch(string text)
+        {
+            SearchBarItem? match = _searchIndex?
+                .FirstOrDefault(x => x.ToString().Equals(text.Trim(), StringComparison.OrdinalIgnoreCase));
+
+            if (match is not null)
+                Navigate(match.PageType);
         }
 
         private static IEnumerable<T> FindLogicalChildren<T>(DependencyObject depObj) where T : DependencyObject
@@ -220,29 +314,56 @@ namespace Bloxstrap.UI.Elements.Settings
         // should move to viewmodels but uhhh im kinda lazy
         private void AutoSuggestBoxTextChanged(object sender, TextChangedEventArgs e)
         {
-            if (sender is AutoSuggestBox autoSuggestBox)
+            if (sender is not AutoSuggestBox autoSuggestBox)
+                return;
+
+            var currentText = autoSuggestBox.Text?.Trim() ?? "";
+
+            if (currentText.Length == 0)
             {
-                var currentText = autoSuggestBox.Text;
+                autoSuggestBox.ItemsSource = null;
+                return;
+            }
 
-                if (string.IsNullOrWhiteSpace(currentText))
-                {
-                    autoSuggestBox.ItemsSource = null;
-                    return;
-                }
+            // The scrape runs on Loaded, but a page that failed to build then may
+            // have left the index empty. Rebuild once rather than stay dead.
+            if (_searchIndex is null || _searchIndex.Count == 0)
+                BuildSearchIndexAutomatically();
 
-                var selectedSetting = _searchIndex?.FirstOrDefault(x => x.DisplayName.Equals(currentText, StringComparison.OrdinalIgnoreCase));
+            var matches = Match(currentText);
 
-                if (selectedSetting is not null)
-                {
-                    Navigate(selectedSetting.PageType);
-                    return;
-                }
+            // wpfui's AutoSuggestBox filters and compares plain strings, so what
+            // it sees has to be the display text rather than the model.
+            autoSuggestBox.ItemsSource = matches.Count == 0
+                ? null
+                : matches.Select(x => x.ToString()).ToList();
 
-                var query = currentText.ToLower();
-                autoSuggestBox.ItemsSource = _searchIndex?
-                    .Where(x => x.DisplayName.ToLower().Contains(query))
-                    .Select(x => x.DisplayName)
-                    .ToList();
+            if (matches.Count > 0 && matches[0].DisplayName.Equals(currentText, StringComparison.OrdinalIgnoreCase))
+                Navigate(matches[0].PageType);
+        }
+
+        private void AutoSuggestBoxSuggestionChosen(object sender, RoutedEventArgs e)
+        {
+            if (sender is AutoSuggestBox autoSuggestBox && !String.IsNullOrWhiteSpace(autoSuggestBox.Text))
+                NavigateToMatch(autoSuggestBox.Text);
+        }
+
+        private void AutoSuggestBoxKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (e.Key != System.Windows.Input.Key.Enter || sender is not AutoSuggestBox autoSuggestBox)
+                return;
+
+            var currentText = autoSuggestBox.Text?.Trim() ?? "";
+
+            if (currentText.Length == 0)
+                return;
+
+            var matches = Match(currentText);
+
+            if (matches.Count > 0)
+            {
+                Navigate(matches[0].PageType);
+                e.Handled = true;
             }
         }
     }

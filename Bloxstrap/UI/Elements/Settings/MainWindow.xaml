@@ -24,10 +24,23 @@
              Closed="WpfUiWindow_Closed">
     <Grid Background="{DynamicResource MainWindowBackgroundBrush}">
         <Grid.RowDefinitions>
+            <RowDefinition Height="3" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
+
+        <!-- Brand rule. Three pixels of the mark's red across the top of the
+             window, fading out at both ends so it reads as trim and not a bar. -->
+        <Border Grid.Row="0">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#00F9042C" Offset="0" />
+                    <GradientStop Color="#FFF9042C" Offset="0.5" />
+                    <GradientStop Color="#00F9042C" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+        </Border>
 
         <ui:Snackbar
             x:Name="AlreadyRunningSnackbar"
@@ -41,8 +54,8 @@
             Message="{x:Static resources:Strings.Menu_SettingsSaved_Message}"
             Appearance="Success" Icon="CheckmarkCircle32" Timeout="3000" Margin="200,0,200,20" Grid.RowSpan="10" Panel.ZIndex="9" />
 
-        <ui:TitleBar Padding="8" x:Name="RootTitleBar" Grid.Row="0" ForceShutdown="False" MinimizeToTray="False" UseSnapLayout="True" Title="{x:Static resources:Strings.Menu_Title}" Icon="pack://application:,,,/Lithstrap.ico" />
-        <Grid x:Name="RootGrid" Grid.Row="1" Margin="12,12,0,0" Visibility="Visible">
+        <ui:TitleBar Padding="8" x:Name="RootTitleBar" Grid.Row="1" ForceShutdown="False" MinimizeToTray="False" UseSnapLayout="True" Title="{x:Static resources:Strings.Menu_Title}" Icon="pack://application:,,,/Lithstrap.ico" />
+        <Grid x:Name="RootGrid" Grid.Row="2" Margin="12,12,0,0" Visibility="Visible">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
@@ -52,9 +65,10 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
             <!--gotta fix that overflow-->
-            <ui:AutoSuggestBox Grid.Row="0" Grid.Column="0" PlaceholderText="Search" Margin="0,0,12,8" TextChanged="AutoSuggestBoxTextChanged" Width="250"/>
+            <ui:AutoSuggestBox Grid.Row="0" Grid.Column="0" PlaceholderText="Search" Margin="0,0,12,8" TextChanged="AutoSuggestBoxTextChanged" SuggestionChosen="AutoSuggestBoxSuggestionChosen" KeyDown="AutoSuggestBoxKeyDown" Width="250"/>
             <ui:NavigationFluent x:Name="RootNavigation" Grid.Row="1" Grid.Column="0" Margin="0,0,12,0" Frame="{Binding ElementName=RootFrame}" SelectedPageIndex="0">
                 <ui:NavigationFluent.Items>
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Roblox_Title}" PageType="{x:Type pages:RobloxPage}" Icon="Play24" Tag="roblox" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Integrations_Title}" PageType="{x:Type pages:IntegrationsPage}" Icon="Add28" Tag="integrations" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Behaviour_Title}" PageType="{x:Type pages:BehaviourPage}" Icon="PlaySettings20" Tag="bootstrapper" />
                     <ui:NavigationItem Content="{x:Static resources:Strings.Common_Deployment}" PageType="{x:Type pages:ChannelPage}" Icon="CloudArchive20" Tag="channel" />
@@ -67,7 +81,7 @@
                     <ui:NavigationItem Content="{x:Static resources:Strings.Menu_FastFlagEditor_Title}" PageType="{x:Type pages:FastFlagEditorPage}" Tag="fastflageditor" Visibility="Collapsed" />
                 </ui:NavigationFluent.Items>
                 <ui:NavigationFluent.Footer>
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_About_Title}" Icon="FoodFish24" Margin="0,0,0,12" Command="{Binding OpenAboutCommand, Mode=OneTime}" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_About_Title}" Icon="Info24" Margin="0,0,0,12" Command="{Binding OpenAboutCommand, Mode=OneTime}" />
                 </ui:NavigationFluent.Footer>
             </ui:NavigationFluent>
 
@@ -83,7 +97,7 @@
             </Grid>
         </Grid>
 
-        <StatusBar x:Name="RootStatusBar" Grid.Row="2" Padding="14,10" BorderThickness="0,1,0,0">
+        <StatusBar x:Name="RootStatusBar" Grid.Row="3" Padding="14,10" BorderThickness="0,1,0,0">
             <StatusBar.Background>
                 <SolidColorBrush Color="{ui:ThemeResource ApplicationBackgroundColor}" Opacity="0" />
             </StatusBar.Background>

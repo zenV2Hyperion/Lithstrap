@@ -9,7 +9,7 @@
     <ApplicationIcon>Lithstrap.ico</ApplicationIcon>
     <!-- Release builds pass -p:LithstrapVersion=<tag>; everything else falls
          back to 1.0.0 so a plain `dotnet build` still works. -->
-    <Version Condition="'$(LithstrapVersion)' == ''">1.0.0</Version>
+    <Version Condition="'$(LithstrapVersion)' == ''">1.0.1</Version>
     <Version Condition="'$(LithstrapVersion)' != ''">$(LithstrapVersion)</Version>
     <FileVersion>$(Version)</FileVersion>
     <AssemblyVersion>$(Version)</AssemblyVersion>
@@ -23,6 +23,7 @@
     
   <ItemGroup>
     <Resource Include="Lithstrap.ico" />
+    <Resource Include="Lithstrap.png" />
     <Resource Include="Resources\BootstrapperStyles\TerminalDialog\Powershell.png" />
     <Resource Include="Resources\BootstrapperStyles\TwentyFiveDialog\PlayerLogo.png" />
     <Resource Include="Resources\BootstrapperStyles\TwentyFiveDialog\Roblox.png" />

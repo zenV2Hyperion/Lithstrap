@@ -8,10 +8,9 @@
 
 </div>
 
-Lithstrap is a custom bootstrapper for Roblox, built on the same foundation as
-[Bloxstrap][bloxstrap] and [Fishstrap][fishstrap]. It launches the player,
-carries its own flags, and puts the parts of the client that Roblox keeps behind
-a menu in front of you.
+Lithstrap is a custom bootstrapper for Roblox, built on [Bloxstrap][bloxstrap].
+It launches the player, carries its own flags, and puts the parts of the client
+that Roblox keeps behind a menu in front of you.
 
 If you found any bugs, [open an issue here][repo-new-issue].
 
@@ -26,6 +25,9 @@ If you found any bugs, [open an issue here][repo-new-issue].
 - Global Basic Settings editor
   - Frame rate cap, quality levels, and the rest of the client settings file
 - Channel switcher, cache cleaner, mod presets and shortcut management
+- Roblox page: recording and screenshot switches, crash-handler cleanup,
+  launch confirmation, and Lithstrap's own Discord presence
+- Custom death sound, cursor and shift lock icon
 - Discord Rich Presence
 - Custom bootstrapper dialogs and themes
 
@@ -41,12 +43,11 @@ git submodule update --init --recursive
 
 ## Special thanks
 
-- [Bloxstrap][bloxstrap] and [Fishstrap][fishstrap], which this is built on
+- [Bloxstrap][bloxstrap], which this is built on
 - [Valra](https://github.com/NotValra) for providing their API
 - Other independent contributors
 
 [repo-new-issue]: https://github.com/lithstrap/lithstrap/issues/new
 
 [bloxstrap]: https://bloxstraplabs.com
-[fishstrap]: https://fishstrap.app
 [rovalra]:   https://www.rovalra.com

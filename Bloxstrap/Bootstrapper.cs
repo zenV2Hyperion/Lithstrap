@@ -306,6 +306,12 @@ namespace Bloxstrap
                     }
                 }
 
+                // Every launch, not just an upgrading one. The handlers are
+                // spawned per player and hold the dump directory and their
+                // working set for as long as they live.
+                if (!IsStudioLaunch)
+                    CloseCrashHandlers();
+
                 if (_cancelTokenSource.IsCancellationRequested)
                     return;
 
@@ -1288,7 +1294,6 @@ namespace Bloxstrap
 
             List<Process> processes = new List<Process>();
             processes.AddRange(Process.GetProcessesByName("RobloxPlayerBeta"));
-            processes.AddRange(Process.GetProcessesByName("RobloxCrashHandler")); // roblox studio doesnt depend on crash handler being open, so this should be fine
 
             foreach (Process process in processes)
             {
@@ -1302,6 +1307,73 @@ namespace Bloxstrap
                     App.Logger.WriteException(LOG_IDENT, ex);
                 }
             }
+        }
+
+        // Roblox leaves one crash handler per player behind and only reaps them
+        // when it feels like it. They hold the crash dump directory and a few
+        // hundred MB of working set, so they go first, before anything is
+        // installed or launched.
+        private static void CloseCrashHandlers()
+        {
+            const string LOG_IDENT = "Bootstrapper::CloseCrashHandlers";
+
+            if (!App.Settings.Prop.CloseCrashHandler)
+                return;
+
+            Process[] handlers = Process.GetProcessesByName("RobloxCrashHandler");
+
+            if (handlers.Length == 0)
+                return;
+
+            App.Logger.WriteLine(LOG_IDENT, $"Closing {handlers.Length} crash handler(s)");
+
+            foreach (Process process in handlers)
+            {
+                try
+                {
+                    process.Kill();
+                    process.WaitForExit(5000);
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, $"Failed to close process {process.Id}");
+                    App.Logger.WriteException(LOG_IDENT, ex);
+                }
+                finally
+                {
+                    process.Dispose();
+                }
+            }
+        }
+
+        // A second launch used to close the first instance with no warning --
+        // the player loses whatever they were in the middle of. Ask first, and
+        // treat "no" as "cancel this launch", not as "launch anyway".
+        private static bool ConfirmCloseRunningInstance()
+        {
+            const string LOG_IDENT = "Bootstrapper::ConfirmCloseRunningInstance";
+
+            if (!App.Settings.Prop.ConfirmInstanceLaunch)
+                return true;
+
+            Process[] running = Process.GetProcessesByName("RobloxPlayerBeta");
+
+            if (running.Length == 0)
+                return true;
+
+            foreach (Process process in running)
+                process.Dispose();
+
+            MessageBoxResult result = Frontend.ShowMessageBox(
+                Strings.Roblox_InstanceConfirm_Message,
+                MessageBoxImage.Warning,
+                MessageBoxButton.YesNo);
+
+            App.Logger.WriteLine(LOG_IDENT, result == MessageBoxResult.Yes
+                ? "User accepted closing the running instance"
+                : "User kept the running instance, aborting launch");
+
+            return result == MessageBoxResult.Yes;
         }
 
 
@@ -1323,7 +1395,16 @@ namespace Bloxstrap
 
             // make sure nothing is running before continuing upgrade
             if (!App.LaunchSettings.BackgroundUpdaterFlag.Active && !IsStudioLaunch) // TODO: wait for studio processes to close before updating to prevent data loss
+            {
+                if (!ConfirmCloseRunningInstance())
+                {
+                    App.Logger.WriteLine(LOG_IDENT, "Launch aborted by the user, leaving the running instance alone");
+                    App.SoftTerminate();
+                    return;
+                }
+
                 KillRobloxPlayers();
+            }
 
             // get a fully clean install
             if (!App.LaunchSettings.BackgroundUpdaterFlag.Active && Directory.Exists(_latestVersionDirectory))

@@ -59,6 +59,177 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
         public ICommand OpenModsFolderCommand => new RelayCommand(OpenModsFolder);
 
+        // Roblox has shipped the death sound under several names; the client
+        // only asks for one of them per build, so the same bytes are written to
+        // all of them and whichever the build looks for is already there.
+        private static readonly string[] DeathSoundTargets =
+        {
+            @"content\sounds\uuhhh.mp3",
+            @"content\sounds\uuhhh.wav",
+            @"content\sounds\uuhhh.ogg",
+            @"content\sounds\ouch.ogg",
+            @"content\sounds\OOF.ogg"
+        };
+
+        private static readonly string[] CursorTargets =
+        {
+            @"content\textures\Cursors\KeyboardMouse\ArrowCursor.png",
+            @"content\textures\Cursors\KeyboardMouse\ArrowFarCursor.png"
+        };
+
+        private static readonly string[] ShiftLockTargets =
+        {
+            @"content\textures\MouseLockedCursor.png"
+        };
+
+        public ModsViewModel()
+        {
+            // The saved paths are the state. Setting OriginalState fills NewState
+            // with them without queueing a write, so a saved mod is not reapplied
+            // on every visit to the page.
+            DeathSoundTask.OriginalState = App.Settings.Prop.CustomDeathSound;
+            CursorFileTask.OriginalState = App.Settings.Prop.CustomCursor;
+            ShiftLockTask.OriginalState = App.Settings.Prop.CustomShiftLockIcon;
+        }
+
+        public CustomFileModTask DeathSoundTask { get; } = new("DeathSound", DeathSoundTargets);
+
+        public CustomFileModTask CursorFileTask { get; } = new("CustomCursor", CursorTargets);
+
+        public CustomFileModTask ShiftLockTask { get; } = new("ShiftLockIcon", ShiftLockTargets);
+
+        public string DeathSoundName => DescribePath(App.Settings.Prop.CustomDeathSound);
+
+        public string CustomCursorName => DescribePath(App.Settings.Prop.CustomCursor);
+
+        public string ShiftLockIconName => DescribePath(App.Settings.Prop.CustomShiftLockIcon);
+
+        public Visibility ChooseDeathSoundVisibility => VisibleWhenUnset(App.Settings.Prop.CustomDeathSound);
+
+        public Visibility RemoveDeathSoundVisibility => VisibleWhenSet(App.Settings.Prop.CustomDeathSound);
+
+        public Visibility ChooseCustomCursorVisibility => VisibleWhenUnset(App.Settings.Prop.CustomCursor);
+
+        public Visibility RemoveCustomCursorVisibility => VisibleWhenSet(App.Settings.Prop.CustomCursor);
+
+        public Visibility ChooseShiftLockIconVisibility => VisibleWhenUnset(App.Settings.Prop.CustomShiftLockIcon);
+
+        public Visibility RemoveShiftLockIconVisibility => VisibleWhenSet(App.Settings.Prop.CustomShiftLockIcon);
+
+        public ICommand ChooseDeathSoundCommand => new RelayCommand(ChooseDeathSound);
+
+        public ICommand RemoveDeathSoundCommand => new RelayCommand(() => ClearDeathSound());
+
+        public ICommand ChooseCustomCursorCommand => new RelayCommand(ChooseCustomCursor);
+
+        public ICommand RemoveCustomCursorCommand => new RelayCommand(() => ClearCustomCursor());
+
+        public ICommand ChooseShiftLockIconCommand => new RelayCommand(ChooseShiftLockIcon);
+
+        public ICommand RemoveShiftLockIconCommand => new RelayCommand(() => ClearShiftLockIcon());
+
+        private static string DescribePath(string path) =>
+            String.IsNullOrWhiteSpace(path) ? Strings.Menu_Mods_Presets_NotSet : path;
+
+        private static Visibility VisibleWhenSet(string path) =>
+            String.IsNullOrWhiteSpace(path) ? Visibility.Collapsed : Visibility.Visible;
+
+        private static Visibility VisibleWhenUnset(string path) =>
+            String.IsNullOrWhiteSpace(path) ? Visibility.Visible : Visibility.Collapsed;
+
+        private string? PickFile(string filter)
+        {
+            var dialog = new OpenFileDialog { Filter = filter };
+
+            if (dialog.ShowDialog() != true)
+                return null;
+
+            return File.Exists(dialog.FileName) ? dialog.FileName : null;
+        }
+
+        private void ChooseDeathSound()
+        {
+            string? path = PickFile($"{Strings.Menu_Mods_SoundFiles}|*.mp3;*.ogg;*.wav");
+
+            if (path is null)
+                return;
+
+            App.Settings.Prop.CustomDeathSound = path;
+            DeathSoundTask.NewState = path;
+
+            OnCustomModsChanged();
+        }
+
+        private void ClearDeathSound()
+        {
+            App.Settings.Prop.CustomDeathSound = "";
+            DeathSoundTask.NewState = "";
+
+            OnCustomModsChanged();
+        }
+
+        private void ChooseCustomCursor()
+        {
+            string? path = PickFile($"{Strings.Menu_Mods_ImageFiles}|*.png");
+
+            if (path is null)
+                return;
+
+            // A preset cursor and a custom cursor write the same two files.
+            // Resetting the preset here (rather than queueing Default) keeps the
+            // dropdown honest without queueing a task that deletes the files
+            // this one is about to write.
+            CursorTypeTask.OriginalState = Enums.CursorType.Default;
+
+            App.Settings.Prop.CustomCursor = path;
+            CursorFileTask.NewState = path;
+
+            OnPropertyChanged(nameof(CursorTypeTask));
+            OnCustomModsChanged();
+        }
+
+        private void ClearCustomCursor()
+        {
+            App.Settings.Prop.CustomCursor = "";
+            CursorFileTask.NewState = "";
+
+            OnCustomModsChanged();
+        }
+
+        private void ChooseShiftLockIcon()
+        {
+            string? path = PickFile($"{Strings.Menu_Mods_ImageFiles}|*.png");
+
+            if (path is null)
+                return;
+
+            App.Settings.Prop.CustomShiftLockIcon = path;
+            ShiftLockTask.NewState = path;
+
+            OnCustomModsChanged();
+        }
+
+        private void ClearShiftLockIcon()
+        {
+            App.Settings.Prop.CustomShiftLockIcon = "";
+            ShiftLockTask.NewState = "";
+
+            OnCustomModsChanged();
+        }
+
+        private void OnCustomModsChanged()
+        {
+            OnPropertyChanged(nameof(DeathSoundName));
+            OnPropertyChanged(nameof(CustomCursorName));
+            OnPropertyChanged(nameof(ShiftLockIconName));
+            OnPropertyChanged(nameof(ChooseDeathSoundVisibility));
+            OnPropertyChanged(nameof(RemoveDeathSoundVisibility));
+            OnPropertyChanged(nameof(ChooseCustomCursorVisibility));
+            OnPropertyChanged(nameof(RemoveCustomCursorVisibility));
+            OnPropertyChanged(nameof(ChooseShiftLockIconVisibility));
+            OnPropertyChanged(nameof(RemoveShiftLockIconVisibility));
+        }
+
         public Visibility ChooseCustomFontVisibility => !String.IsNullOrEmpty(TextFontTask.NewState) ? Visibility.Collapsed : Visibility.Visible;
 
         public Visibility DeleteCustomFontVisibility => !String.IsNullOrEmpty(TextFontTask.NewState) ? Visibility.Visible : Visibility.Collapsed;

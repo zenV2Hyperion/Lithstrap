@@ -25,7 +25,11 @@ namespace Bloxstrap
         public const string ProjectHelpLink = "https://github.com/bloxstraplabs/bloxstrap/wiki";
         public const string ProjectSupportLink = "https://github.com/zenV2Hyperion/Lithstrap/issues/new";
         public const string ProjectDiscordLink = "https://discord.gg/projectlithium";
-        public const string ProjectRemoteDataLink = "https://config.fishstrap.app/v1/Data.json";
+
+        // No remote config for this fork. The package maps and deeplink fall back
+        // to the defaults in RemoteDataBase, and an empty link keeps the
+        // bootstrapper from waiting on a request that can only fail.
+        public const string ProjectRemoteDataLink = "";
 
         public const string RobloxPlayerAppName = "RobloxPlayerBeta.exe";
         public const string RobloxStudioAppName = "RobloxStudioBeta.exe";

@@ -5239,5 +5239,257 @@ namespace Bloxstrap.Resources {
                 return ResourceManager.GetString("Uninstaller.Uninstall", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Roblox.
+        /// </summary>
+        public static string Menu_Roblox_Title {
+            get {
+                return ResourceManager.GetString("Menu.Roblox.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Client features and launch behaviour, plus the presence Lithstrap shows on Discord..
+        /// </summary>
+        public static string Menu_Roblox_Description {
+            get {
+                return ResourceManager.GetString("Menu.Roblox.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Discord presence.
+        /// </summary>
+        public static string Menu_Roblox_RichPresence_Header {
+            get {
+                return ResourceManager.GetString("Menu.Roblox.RichPresence.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preview.
+        /// </summary>
+        public static string Menu_Roblox_RichPresence_Preview {
+            get {
+                return ResourceManager.GetString("Menu.Roblox.RichPresence.Preview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show your game on Discord.
+        /// </summary>
+        public static string Menu_Roblox_RichPresence_Toggle {
+            get {
+                return ResourceManager.GetString("Menu.Roblox.RichPresence.Toggle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Game name, play time and a join button, under the Lithstrap name..
+        /// </summary>
+        public static string Menu_Roblox_RichPresence_Toggle_Description {
+            get {
+                return ResourceManager.GetString("Menu.Roblox.RichPresence.Toggle.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Client features.
+        /// </summary>
+        public static string Menu_Roblox_Client_Header {
+            get {
+                return ResourceManager.GetString("Menu.Roblox.Client.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Disable Roblox recording.
+        /// </summary>
+        public static string Menu_Roblox_DisableRecording_Title {
+            get {
+                return ResourceManager.GetString("Menu.Roblox.DisableRecording.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stops the capture service from starting. Clips can&apos;t be recorded while this is on..
+        /// </summary>
+        public static string Menu_Roblox_DisableRecording_Description {
+            get {
+                return ResourceManager.GetString("Menu.Roblox.DisableRecording.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Disable Roblox screenshots.
+        /// </summary>
+        public static string Menu_Roblox_DisableScreenshots_Title {
+            get {
+                return ResourceManager.GetString("Menu.Roblox.DisableScreenshots.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Removes the screenshot keybind, the button and the capture badge from the client..
+        /// </summary>
+        public static string Menu_Roblox_DisableScreenshots_Description {
+            get {
+                return ResourceManager.GetString("Menu.Roblox.DisableScreenshots.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Launch behaviour.
+        /// </summary>
+        public static string Menu_Roblox_Launch_Header {
+            get {
+                return ResourceManager.GetString("Menu.Roblox.Launch.Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close Crash Handler.
+        /// </summary>
+        public static string Menu_Roblox_CloseCrashHandler_Title {
+            get {
+                return ResourceManager.GetString("Menu.Roblox.CloseCrashHandler.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Closes RobloxCrashHandler.exe before launch. It isn&apos;t needed to play and holds memory until reboot..
+        /// </summary>
+        public static string Menu_Roblox_CloseCrashHandler_Description {
+            get {
+                return ResourceManager.GetString("Menu.Roblox.CloseCrashHandler.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Instance launch confirmation.
+        /// </summary>
+        public static string Menu_Roblox_ConfirmInstance_Title {
+            get {
+                return ResourceManager.GetString("Menu.Roblox.ConfirmInstance.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Asks before closing your running game when you launch another instance..
+        /// </summary>
+        public static string Menu_Roblox_ConfirmInstance_Description {
+            get {
+                return ResourceManager.GetString("Menu.Roblox.ConfirmInstance.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Roblox is already running....
+        /// </summary>
+        public static string Roblox_InstanceConfirm_Message {
+            get {
+                return ResourceManager.GetString("Roblox.InstanceConfirm.Message", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose file....
+        /// </summary>
+        public static string Menu_Mods_ChooseFile {
+            get {
+                return ResourceManager.GetString("Menu.Mods.ChooseFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Audio files.
+        /// </summary>
+        public static string Menu_Mods_SoundFiles {
+            get {
+                return ResourceManager.GetString("Menu.Mods.SoundFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PNG images.
+        /// </summary>
+        public static string Menu_Mods_ImageFiles {
+            get {
+                return ResourceManager.GetString("Menu.Mods.ImageFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove.
+        /// </summary>
+        public static string Menu_Mods_Remove {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Remove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not set.
+        /// </summary>
+        public static string Menu_Mods_Presets_NotSet {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Presets.NotSet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom death sound.
+        /// </summary>
+        public static string Menu_Mods_Presets_DeathSound_Title {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Presets.DeathSound.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Plays in place of the default death sound. mp3, ogg or wav..
+        /// </summary>
+        public static string Menu_Mods_Presets_DeathSound_Description {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Presets.DeathSound.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom cursor.
+        /// </summary>
+        public static string Menu_Mods_Presets_CustomCursor_Title {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Presets.CustomCursor.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Overrides the in-game arrow cursor. A 64x64 PNG works best..
+        /// </summary>
+        public static string Menu_Mods_Presets_CustomCursor_Description {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Presets.CustomCursor.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom shift lock icon.
+        /// </summary>
+        public static string Menu_Mods_Presets_ShiftLockIcon_Title {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Presets.ShiftLockIcon.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Replaces the crosshair shown while shift lock is on. PNG with transparency..
+        /// </summary>
+        public static string Menu_Mods_Presets_ShiftLockIcon_Description {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Presets.ShiftLockIcon.Description", resourceCulture);
+            }
+        }
     }
 }

@@ -64,7 +64,21 @@ namespace Bloxstrap.Models.Persistable
         public bool ShowServerDetails { get; set; } = false;
         public ObservableCollection<CustomIntegration> CustomIntegrations { get; set; } = new();
 
+        // Roblox page
+        // Roblox spawns a crash handler per player and does not always reap it.
+        // Killing them at launch is what frees the handles and the working set.
+        public bool CloseCrashHandler { get; set; } = true;
+        // Launching a second instance used to close the first one with no way
+        // back. With this on, the user is asked before anything is killed.
+        public bool ConfirmInstanceLaunch { get; set; } = true;
+
         // mod preset configuration
         public bool UseDisableAppPatch { get; set; } = false;
+
+        // Source paths for the file-based mods. Empty means the mod is off and
+        // the files are removed from the overlay on the next save.
+        public string CustomDeathSound { get; set; } = "";
+        public string CustomCursor { get; set; } = "";
+        public string CustomShiftLockIcon { get; set; } = "";
     }
 }

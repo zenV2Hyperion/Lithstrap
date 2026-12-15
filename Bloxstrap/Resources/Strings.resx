@@ -1947,4 +1947,90 @@ Press cancel to go back.</value>
   <data name="Menu.Shortcuts.Game.Failed" xml:space="preserve">
     <value>Couldn't create the shortcut.</value>
   </data>
+  <data name="Menu.Roblox.Title" xml:space="preserve">
+    <value>Roblox</value>
+  </data>
+  <data name="Menu.Roblox.Description" xml:space="preserve">
+    <value>Client features and launch behaviour, plus the presence Lithstrap shows on Discord.</value>
+  </data>
+  <data name="Menu.Roblox.RichPresence.Header" xml:space="preserve">
+    <value>Discord presence</value>
+  </data>
+  <data name="Menu.Roblox.RichPresence.Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Menu.Roblox.RichPresence.Toggle" xml:space="preserve">
+    <value>Show your game on Discord</value>
+  </data>
+  <data name="Menu.Roblox.RichPresence.Toggle.Description" xml:space="preserve">
+    <value>Game name, play time and a join button, under the Lithstrap name.</value>
+  </data>
+  <data name="Menu.Roblox.Client.Header" xml:space="preserve">
+    <value>Client features</value>
+  </data>
+  <data name="Menu.Roblox.DisableRecording.Title" xml:space="preserve">
+    <value>Disable Roblox recording</value>
+  </data>
+  <data name="Menu.Roblox.DisableRecording.Description" xml:space="preserve">
+    <value>Stops the capture service from starting. Clips can't be recorded while this is on.</value>
+  </data>
+  <data name="Menu.Roblox.DisableScreenshots.Title" xml:space="preserve">
+    <value>Disable Roblox screenshots</value>
+  </data>
+  <data name="Menu.Roblox.DisableScreenshots.Description" xml:space="preserve">
+    <value>Removes the screenshot keybind, the button and the capture badge from the client.</value>
+  </data>
+  <data name="Menu.Roblox.Launch.Header" xml:space="preserve">
+    <value>Launch behaviour</value>
+  </data>
+  <data name="Menu.Roblox.CloseCrashHandler.Title" xml:space="preserve">
+    <value>Close Crash Handler</value>
+  </data>
+  <data name="Menu.Roblox.CloseCrashHandler.Description" xml:space="preserve">
+    <value>Closes RobloxCrashHandler.exe before launch. It isn't needed to play and holds memory until reboot.</value>
+  </data>
+  <data name="Menu.Roblox.ConfirmInstance.Title" xml:space="preserve">
+    <value>Instance launch confirmation</value>
+  </data>
+  <data name="Menu.Roblox.ConfirmInstance.Description" xml:space="preserve">
+    <value>Asks before closing your running game when you launch another instance.</value>
+  </data>
+  <data name="Roblox.InstanceConfirm.Message" xml:space="preserve">
+    <value>Roblox is already running.
+
+Close it and launch a new instance? Choosing No cancels this launch and leaves your game alone.</value>
+  </data>
+  <data name="Menu.Mods.ChooseFile" xml:space="preserve">
+    <value>Choose file...</value>
+  </data>
+  <data name="Menu.Mods.SoundFiles" xml:space="preserve">
+    <value>Audio files</value>
+  </data>
+  <data name="Menu.Mods.ImageFiles" xml:space="preserve">
+    <value>PNG images</value>
+  </data>
+  <data name="Menu.Mods.Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Menu.Mods.Presets.NotSet" xml:space="preserve">
+    <value>Not set</value>
+  </data>
+  <data name="Menu.Mods.Presets.DeathSound.Title" xml:space="preserve">
+    <value>Custom death sound</value>
+  </data>
+  <data name="Menu.Mods.Presets.DeathSound.Description" xml:space="preserve">
+    <value>Plays in place of the default death sound. mp3, ogg or wav.</value>
+  </data>
+  <data name="Menu.Mods.Presets.CustomCursor.Title" xml:space="preserve">
+    <value>Custom cursor</value>
+  </data>
+  <data name="Menu.Mods.Presets.CustomCursor.Description" xml:space="preserve">
+    <value>Overrides the in-game arrow cursor. A 64x64 PNG works best.</value>
+  </data>
+  <data name="Menu.Mods.Presets.ShiftLockIcon.Title" xml:space="preserve">
+    <value>Custom shift lock icon</value>
+  </data>
+  <data name="Menu.Mods.Presets.ShiftLockIcon.Description" xml:space="preserve">
+    <value>Replaces the crosshair shown while shift lock is on. PNG with transparency.</value>
+  </data>
 </root>

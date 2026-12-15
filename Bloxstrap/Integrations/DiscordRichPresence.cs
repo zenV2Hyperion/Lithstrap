@@ -6,9 +6,31 @@ namespace Bloxstrap.Integrations
 {
     public class DiscordRichPresence : IDisposable
     {
-        public const string ApplicationId = "1300914368070029433";
+        // Lithstrap's own Discord application. The name Discord prints above the
+        // card ("Playing Roblox") comes from this application's name, so it has
+        // to be the Lithstrap app rather than the upstream one.
+        public const string ApplicationId = "1582253389650067466";
+
+        // Uploaded artwork keys for the Lithstrap app. "roblox" is the fallback
+        // large image for the moment before the game thumbnail resolves;
+        // "lithstrap" is the mark that sits in the corner of the card.
+        private const string RobloxArtworkKey = "roblox";
+        private const string LithstrapArtworkKey = "lithstrap";
+
+        // Discord only serves arbitrary URLs when the application has the
+        // external assets capability. When it does, point this at the raw URL of
+        // a 512x512 mark and the key above stops being used.
+        private const string LithstrapArtworkUrl = "";
 
         private const string DefaultActivityName = "Roblox";
+
+        // The card reads: Roblox / <game> / Using Lithstrap.
+        public const string UsingLithstrapText = "Using Lithstrap";
+
+        private const int MaxDetailsLength = 128;
+
+        private static string LithstrapArtwork =>
+            String.IsNullOrEmpty(LithstrapArtworkUrl) ? LithstrapArtworkKey : LithstrapArtworkUrl;
 
         public static string ActivityName { get; } = DefaultActivityName;
 
@@ -371,9 +393,9 @@ namespace Bloxstrap.Integrations
                 return true;
             }
 
-            string icon = "roblox";
-            string smallImageText = "Roblox";
-            string smallImage = "roblox";
+            string icon = RobloxArtworkKey;
+            string smallImageText = App.ProjectName;
+            string smallImage = LithstrapArtwork;
             
 
             var activity = _activityWatcher.Data;
@@ -411,7 +433,13 @@ namespace Bloxstrap.Integrations
 
             var universeDetails = activity.UniverseDetails!;
 
-            icon = universeDetails.Thumbnail.ImageUrl!;
+            // A restricted or brand-new place can come back without a thumbnail.
+            // Discord drops the whole asset block when a key is empty, so the
+            // uploaded Roblox mark stays as the fallback.
+            string? thumbnailUrl = universeDetails.Thumbnail?.ImageUrl;
+
+            if (!String.IsNullOrEmpty(thumbnailUrl))
+                icon = thumbnailUrl;
 
             if (App.Settings.Prop.ShowAccountOnRichPresence)
             {
@@ -439,17 +467,24 @@ namespace Bloxstrap.Integrations
             if (universeName.Length < 2)
                 universeName = $"{universeName}\x2800\x2800\x2800";
 
+            // Discord rejects an overlong field rather than trimming it, and a
+            // rejected presence leaves the old card up. Truncate here.
+            if (universeName.Length > MaxDetailsLength)
+                universeName = universeName[..(MaxDetailsLength - 1)] + "\u2026";
+
             _currentPresence = new DiscordRPC.RichPresence
             {
                 Details = universeName,
                 StatusDisplay = App.Settings.Prop.RichPresenceStatusDisplayType.ToStatusDisplayType(),
-                State = status,
+                State = UsingLithstrapText,
                 Timestamps = new Timestamps { Start = timeStarted.ToUniversalTime() },
                 Buttons = GetButtons(),
                 Assets = new Assets
                 {
                     LargeImageKey = icon,
-                    LargeImageText = universeDetails.Data.Name,
+                    // The server/creator line no longer fits on the card itself,
+                    // so it lives on the game icon where it stays available.
+                    LargeImageText = status,
                     SmallImageKey = smallImage,
                     SmallImageText = smallImageText
                 }

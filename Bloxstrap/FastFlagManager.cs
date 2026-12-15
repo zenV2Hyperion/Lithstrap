@@ -27,6 +27,17 @@ namespace Bloxstrap
             { "Rendering.Mode.D3D11", "FFlagDebugGraphicsPreferD3D11" },
             { "Rendering.Mode.Vulkan", "FFlagDebugGraphicsPreferVulkan" },
 
+            // Roblox capture. The client gates recording and screenshots on
+            // separate flags, so each group is written whole rather than
+            // leaving a half-disabled feature behind.
+            { "Roblox.Recording.Service", "DFFlagVideoCaptureServiceEnabled" },
+            { "Roblox.Recording.Trigger", "FFlagCapturesVideoCaptureTriggerHandlerEnabled" },
+            { "Roblox.Recording.Integrated", "FFlagCapturesCanCaptureVideoIntegrated_v2" },
+            { "Roblox.Recording.Controls", "FFlagEnableUpdatedCaptureControls_v9" },
+            { "Roblox.Screenshots.Keybind", "FFlagEnableScreenshotKeybind" },
+            { "Roblox.Screenshots.Button", "FFlagEnableOptionalScreenshotButton2" },
+            { "Roblox.Screenshots.Badge", "FFlagEnableCaptureBadge2" },
+
             // Geometry
             { "Geometry.MeshLOD.Static", "DFIntCSGLevelOfDetailSwitchingDistanceStatic" }, // this isnt actually a flag, we use it to determine current value, not the best way of doing that :sob:
             { "Geometry.MeshLOD.L0", "DFIntCSGLevelOfDetailSwitchingDistance" },

@@ -74,8 +74,8 @@
             <ui:ToggleSwitch IsChecked="{Binding OldCharacterSoundsTask.NewState, Mode=TwoWay}" />
         </controls:OptionControl>
 
-        <controls:OptionControl 
-            Header="{x:Static resources:Strings.Menu_Mods_Presets_EmojiType_Title}" 
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Mods_Presets_EmojiType_Title}"
             Description="{x:Static resources:Strings.Menu_Mods_Presets_EmojiType_Description}">
             <ComboBox Margin="5,0,0,0" Padding="10,5,10,5" Width="220" ItemsSource="{Binding EmojiFontTask.Selections, Mode=OneTime}" Text="{Binding EmojiFontTask.NewState, Mode=TwoWay}">
                 <ComboBox.ItemTemplate>
@@ -84,6 +84,68 @@
                     </DataTemplate>
                 </ComboBox.ItemTemplate>
             </ComboBox>
+        </controls:OptionControl>
+
+        <!-- Custom files. Every one of these writes into the mod overlay, so
+             the applied path is shown instead of a second dropdown. -->
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Mods_Presets_DeathSound_Title}"
+            Description="{x:Static resources:Strings.Menu_Mods_Presets_DeathSound_Description}">
+            <Grid Width="280">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="{Binding DeathSoundName, Mode=OneWay}" FontSize="11"
+                           TextTrimming="CharacterEllipsis" ToolTip="{Binding DeathSoundName, Mode=OneWay}"
+                           HorizontalAlignment="Right" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0">
+                    <ui:Button Icon="DocumentAdd16" Content="{x:Static resources:Strings.Menu_Mods_ChooseFile}"
+                               Command="{Binding ChooseDeathSoundCommand}" Visibility="{Binding ChooseDeathSoundVisibility, Mode=OneWay}" />
+                    <ui:Button Icon="Delete16" Appearance="Danger" Content="{x:Static resources:Strings.Menu_Mods_Remove}"
+                               Command="{Binding RemoveDeathSoundCommand}" Visibility="{Binding RemoveDeathSoundVisibility, Mode=OneWay}" />
+                </StackPanel>
+            </Grid>
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Mods_Presets_CustomCursor_Title}"
+            Description="{x:Static resources:Strings.Menu_Mods_Presets_CustomCursor_Description}">
+            <Grid Width="280">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="{Binding CustomCursorName, Mode=OneWay}" FontSize="11"
+                           TextTrimming="CharacterEllipsis" ToolTip="{Binding CustomCursorName, Mode=OneWay}"
+                           HorizontalAlignment="Right" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0">
+                    <ui:Button Icon="DocumentAdd16" Content="{x:Static resources:Strings.Menu_Mods_ChooseFile}"
+                               Command="{Binding ChooseCustomCursorCommand}" Visibility="{Binding ChooseCustomCursorVisibility, Mode=OneWay}" />
+                    <ui:Button Icon="Delete16" Appearance="Danger" Content="{x:Static resources:Strings.Menu_Mods_Remove}"
+                               Command="{Binding RemoveCustomCursorCommand}" Visibility="{Binding RemoveCustomCursorVisibility, Mode=OneWay}" />
+                </StackPanel>
+            </Grid>
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Mods_Presets_ShiftLockIcon_Title}"
+            Description="{x:Static resources:Strings.Menu_Mods_Presets_ShiftLockIcon_Description}">
+            <Grid Width="280">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="{Binding ShiftLockIconName, Mode=OneWay}" FontSize="11"
+                           TextTrimming="CharacterEllipsis" ToolTip="{Binding ShiftLockIconName, Mode=OneWay}"
+                           HorizontalAlignment="Right" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0">
+                    <ui:Button Icon="DocumentAdd16" Content="{x:Static resources:Strings.Menu_Mods_ChooseFile}"
+                               Command="{Binding ChooseShiftLockIconCommand}" Visibility="{Binding ChooseShiftLockIconVisibility, Mode=OneWay}" />
+                    <ui:Button Icon="Delete16" Appearance="Danger" Content="{x:Static resources:Strings.Menu_Mods_Remove}"
+                               Command="{Binding RemoveShiftLockIconCommand}" Visibility="{Binding RemoveShiftLockIconVisibility, Mode=OneWay}" />
+                </StackPanel>
+            </Grid>
         </controls:OptionControl>
 
         <TextBlock Text="{x:Static resources:Strings.Common_Miscellaneous}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
