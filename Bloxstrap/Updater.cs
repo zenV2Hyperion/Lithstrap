@@ -110,9 +110,13 @@ namespace Bloxstrap
         private static async Task<string?> DownloadRelease(GithubRelease releaseInfo)
         {
             // Releases carry the bootstrapper itself; anything else in the asset
-            // list (source zips, checksums) is not runnable.
+            // list (source zips, checksums) is not runnable. A release that
+            // uploads the binary under a different name is still usable -- the
+            // version check below is what decides, not the file name.
             GithubReleaseAsset? asset = releaseInfo.Assets?.FirstOrDefault(
-                x => x.Name.Equals($"{App.ProjectName}.exe", StringComparison.OrdinalIgnoreCase));
+                x => x.Name.Equals($"{App.ProjectName}.exe", StringComparison.OrdinalIgnoreCase))
+                ?? releaseInfo.Assets?.FirstOrDefault(
+                    x => x.Name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase));
 
             if (asset is null)
             {
