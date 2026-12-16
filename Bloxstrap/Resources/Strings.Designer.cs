@@ -5491,5 +5491,599 @@ namespace Bloxstrap.Resources {
                 return ResourceManager.GetString("Menu.Mods.Presets.ShiftLockIcon.Description", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Looks up a localized string similar to Emote Wheel.
+        /// </summary>
+        public static string Menu_Emotes_Title {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change the look of the Roblox emote menu: themes, colours, opacity, and your own pictures. Generated files are applied to Roblox the next time you launch through Lithstrap..
+        /// </summary>
+        public static string Menu_Emotes_Description {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Theme.
+        /// </summary>
+        public static string Menu_Emotes_Section_Theme {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Section.Theme", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preset.
+        /// </summary>
+        public static string Menu_Emotes_Preset_Title {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Preset.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pick a ready-made colour scheme, then tweak any value below..
+        /// </summary>
+        public static string Menu_Emotes_Preset_Description {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Preset.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Randomize.
+        /// </summary>
+        public static string Menu_Emotes_Randomize {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Randomize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset.
+        /// </summary>
+        public static string Menu_Emotes_Reset {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Reset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove theme.
+        /// </summary>
+        public static string Menu_Emotes_Remove {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Remove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Midnight.
+        /// </summary>
+        public static string Menu_Emotes_Preset_Midnight {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Preset.Midnight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ocean.
+        /// </summary>
+        public static string Menu_Emotes_Preset_Ocean {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Preset.Ocean", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ember.
+        /// </summary>
+        public static string Menu_Emotes_Preset_Ember {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Preset.Ember", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Neon.
+        /// </summary>
+        public static string Menu_Emotes_Preset_Neon {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Preset.Neon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mint.
+        /// </summary>
+        public static string Menu_Emotes_Preset_Mint {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Preset.Mint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sakura.
+        /// </summary>
+        public static string Menu_Emotes_Preset_Sakura {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Preset.Sakura", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gold.
+        /// </summary>
+        public static string Menu_Emotes_Preset_Gold {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Preset.Gold", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mono.
+        /// </summary>
+        public static string Menu_Emotes_Preset_Mono {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Preset.Mono", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Colors.
+        /// </summary>
+        public static string Menu_Emotes_Section_Colors {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Section.Colors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wheel centre.
+        /// </summary>
+        public static string Menu_Emotes_Color_Center {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Color.Center", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Centre gradient end (optional).
+        /// </summary>
+        public static string Menu_Emotes_Color_CenterFade {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Color.CenterFade", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wheel lines and highlights.
+        /// </summary>
+        public static string Menu_Emotes_Color_Lines {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Color.Lines", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Background fill.
+        /// </summary>
+        public static string Menu_Emotes_Color_Background {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Color.Background", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Glow gradient start.
+        /// </summary>
+        public static string Menu_Emotes_Color_Glow {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Color.Glow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Glow gradient end (optional).
+        /// </summary>
+        public static string Menu_Emotes_Color_GlowFade {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Color.GlowFade", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Selection marker.
+        /// </summary>
+        public static string Menu_Emotes_Color_Marker {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Color.Marker", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Icon tint.
+        /// </summary>
+        public static string Menu_Emotes_Color_Icon {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Color.Icon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Background opacity.
+        /// </summary>
+        public static string Menu_Emotes_Opacity_Background {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Opacity.Background", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wheel opacity.
+        /// </summary>
+        public static string Menu_Emotes_Opacity_Wheel {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Opacity.Wheel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pick a color.
+        /// </summary>
+        public static string Menu_Emotes_PickColor {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.PickColor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pictures.
+        /// </summary>
+        public static string Menu_Emotes_Section_Pictures {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Section.Pictures", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Centre picture.
+        /// </summary>
+        public static string Menu_Emotes_Picture_Center {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Picture.Center", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shown in the middle of the emote wheel. PNG or JPG. Drag it on the preview to reposition, scroll to resize..
+        /// </summary>
+        public static string Menu_Emotes_Picture_CenterDescription {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Picture.CenterDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Background picture.
+        /// </summary>
+        public static string Menu_Emotes_Picture_Background {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Picture.Background", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shown behind the wheel across the background disc. Blend it with the background opacity and fill color..
+        /// </summary>
+        public static string Menu_Emotes_Picture_BackgroundDescription {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Picture.BackgroundDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No picture selected.
+        /// </summary>
+        public static string Menu_Emotes_Picture_None {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Picture.None", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom picture (stored in Lithstrap).
+        /// </summary>
+        public static string Menu_Emotes_Picture_Custom {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Picture.Custom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose picture.
+        /// </summary>
+        public static string Menu_Emotes_Picture_Choose {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Picture.Choose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear.
+        /// </summary>
+        public static string Menu_Emotes_Picture_Clear {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Picture.Clear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Image files.
+        /// </summary>
+        public static string Menu_Emotes_Picture_FileFilter {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Picture.FileFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adjust.
+        /// </summary>
+        public static string Menu_Emotes_Picture_Adjust {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Picture.Adjust", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Centre picture.
+        /// </summary>
+        public static string Menu_Emotes_Picture_CenterShort {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Picture.CenterShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Background picture.
+        /// </summary>
+        public static string Menu_Emotes_Picture_BackgroundShort {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Picture.BackgroundShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Size.
+        /// </summary>
+        public static string Menu_Emotes_Picture_Size {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Picture.Size", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rotation.
+        /// </summary>
+        public static string Menu_Emotes_Picture_Rotation {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Picture.Rotation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Picture opacity.
+        /// </summary>
+        public static string Menu_Emotes_Picture_Opacity {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Picture.Opacity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset position.
+        /// </summary>
+        public static string Menu_Emotes_Picture_ResetPosition {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Picture.ResetPosition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Options.
+        /// </summary>
+        public static string Menu_Emotes_Section_Options {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Section.Options", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recolor emote editor.
+        /// </summary>
+        public static string Menu_Emotes_Option_RecolorEditor {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Option.RecolorEditor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Also restyle the wheel textures used in the Roblox emote editor..
+        /// </summary>
+        public static string Menu_Emotes_Option_RecolorEditorDescription {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Option.RecolorEditorDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recolor emote icons.
+        /// </summary>
+        public static string Menu_Emotes_Option_RecolorIcons {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Option.RecolorIcons", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tint the emote button and menu icons to the icon color..
+        /// </summary>
+        public static string Menu_Emotes_Option_RecolorIconsDescription {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Option.RecolorIconsDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ready. Pick a theme and press Apply..
+        /// </summary>
+        public static string Menu_Emotes_Apply_Ready {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Apply.Ready", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Apply theme.
+        /// </summary>
+        public static string Menu_Emotes_Apply_Apply {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Apply.Apply", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Regenerate theme.
+        /// </summary>
+        public static string Menu_Emotes_Apply_Regenerate {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Apply.Regenerate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Generating emote textures....
+        /// </summary>
+        public static string Menu_Emotes_Apply_Applying {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Apply.Applying", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Generated {0} textures. Relaunch Roblox to see the theme..
+        /// </summary>
+        public static string Menu_Emotes_Apply_Applied {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Apply.Applied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Theme applied {0}. Press Regenerate after changing settings..
+        /// </summary>
+        public static string Menu_Emotes_Apply_LastApplied {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Apply.LastApplied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Could not apply the theme: {0}.
+        /// </summary>
+        public static string Menu_Emotes_Apply_Failed {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Apply.Failed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancelled. No changes were made..
+        /// </summary>
+        public static string Menu_Emotes_Apply_Cancelled {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Apply.Cancelled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Theme removed. Relaunch Roblox to restore the default emote wheel..
+        /// </summary>
+        public static string Menu_Emotes_Apply_Removed {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Apply.Removed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Original.
+        /// </summary>
+        public static string Menu_Emotes_Preview_Original {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Preview.Original", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Themed.
+        /// </summary>
+        public static string Menu_Emotes_Preview_Themed {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Preview.Themed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Drag on the themed preview to move the selected picture; scroll to resize..
+        /// </summary>
+        public static string Menu_Emotes_Preview_Hint {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Preview.Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to One of the colour values is not a valid hex color (for example #4FA8FF)..
+        /// </summary>
+        public static string Menu_Emotes_Preview_InvalidColor {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Preview.InvalidColor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No installed Roblox emote textures were found yet. Launch Roblox once through Lithstrap, then reopen this page..
+        /// </summary>
+        public static string Menu_Emotes_Preview_NoTextures {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.Preview.NoTextures", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No installed Roblox emote textures were found. Launch Roblox once through Lithstrap and try again..
+        /// </summary>
+        public static string Menu_Emotes_NoTextures {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.NoTextures", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to None of the emote textures could be restyled..
+        /// </summary>
+        public static string Menu_Emotes_NoneFound {
+            get {
+                return ResourceManager.GetString("Menu.Emotes.NoneFound", resourceCulture);
+            }
+        }
+        
     }
 }

@@ -2033,4 +2033,202 @@ Close it and launch a new instance? Choosing No cancels this launch and leaves y
   <data name="Menu.Mods.Presets.ShiftLockIcon.Description" xml:space="preserve">
     <value>Replaces the crosshair shown while shift lock is on. PNG with transparency.</value>
   </data>
+  <data name="Menu.Emotes.Title" xml:space="preserve">
+    <value>Emote Wheel</value>
+  </data>
+  <data name="Menu.Emotes.Description" xml:space="preserve">
+    <value>Change the look of the Roblox emote menu: themes, colours, opacity, and your own pictures. Generated files are applied to Roblox the next time you launch through Lithstrap.</value>
+  </data>
+  <data name="Menu.Emotes.Section.Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Menu.Emotes.Preset.Title" xml:space="preserve">
+    <value>Preset</value>
+  </data>
+  <data name="Menu.Emotes.Preset.Description" xml:space="preserve">
+    <value>Pick a ready-made colour scheme, then tweak any value below.</value>
+  </data>
+  <data name="Menu.Emotes.Randomize" xml:space="preserve">
+    <value>Randomize</value>
+  </data>
+  <data name="Menu.Emotes.Reset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Menu.Emotes.Remove" xml:space="preserve">
+    <value>Remove theme</value>
+  </data>
+  <data name="Menu.Emotes.Preset.Midnight" xml:space="preserve">
+    <value>Midnight</value>
+  </data>
+  <data name="Menu.Emotes.Preset.Ocean" xml:space="preserve">
+    <value>Ocean</value>
+  </data>
+  <data name="Menu.Emotes.Preset.Ember" xml:space="preserve">
+    <value>Ember</value>
+  </data>
+  <data name="Menu.Emotes.Preset.Neon" xml:space="preserve">
+    <value>Neon</value>
+  </data>
+  <data name="Menu.Emotes.Preset.Mint" xml:space="preserve">
+    <value>Mint</value>
+  </data>
+  <data name="Menu.Emotes.Preset.Sakura" xml:space="preserve">
+    <value>Sakura</value>
+  </data>
+  <data name="Menu.Emotes.Preset.Gold" xml:space="preserve">
+    <value>Gold</value>
+  </data>
+  <data name="Menu.Emotes.Preset.Mono" xml:space="preserve">
+    <value>Mono</value>
+  </data>
+  <data name="Menu.Emotes.Section.Colors" xml:space="preserve">
+    <value>Colors</value>
+  </data>
+  <data name="Menu.Emotes.Color.Center" xml:space="preserve">
+    <value>Wheel centre</value>
+  </data>
+  <data name="Menu.Emotes.Color.CenterFade" xml:space="preserve">
+    <value>Centre gradient end (optional)</value>
+  </data>
+  <data name="Menu.Emotes.Color.Lines" xml:space="preserve">
+    <value>Wheel lines and highlights</value>
+  </data>
+  <data name="Menu.Emotes.Color.Background" xml:space="preserve">
+    <value>Background fill</value>
+  </data>
+  <data name="Menu.Emotes.Color.Glow" xml:space="preserve">
+    <value>Glow gradient start</value>
+  </data>
+  <data name="Menu.Emotes.Color.GlowFade" xml:space="preserve">
+    <value>Glow gradient end (optional)</value>
+  </data>
+  <data name="Menu.Emotes.Color.Marker" xml:space="preserve">
+    <value>Selection marker</value>
+  </data>
+  <data name="Menu.Emotes.Color.Icon" xml:space="preserve">
+    <value>Icon tint</value>
+  </data>
+  <data name="Menu.Emotes.Opacity.Background" xml:space="preserve">
+    <value>Background opacity</value>
+  </data>
+  <data name="Menu.Emotes.Opacity.Wheel" xml:space="preserve">
+    <value>Wheel opacity</value>
+  </data>
+  <data name="Menu.Emotes.PickColor" xml:space="preserve">
+    <value>Pick a color</value>
+  </data>
+  <data name="Menu.Emotes.Section.Pictures" xml:space="preserve">
+    <value>Pictures</value>
+  </data>
+  <data name="Menu.Emotes.Picture.Center" xml:space="preserve">
+    <value>Centre picture</value>
+  </data>
+  <data name="Menu.Emotes.Picture.CenterDescription" xml:space="preserve">
+    <value>Shown in the middle of the emote wheel. PNG or JPG. Drag it on the preview to reposition, scroll to resize.</value>
+  </data>
+  <data name="Menu.Emotes.Picture.Background" xml:space="preserve">
+    <value>Background picture</value>
+  </data>
+  <data name="Menu.Emotes.Picture.BackgroundDescription" xml:space="preserve">
+    <value>Shown behind the wheel across the background disc. Blend it with the background opacity and fill color.</value>
+  </data>
+  <data name="Menu.Emotes.Picture.None" xml:space="preserve">
+    <value>No picture selected</value>
+  </data>
+  <data name="Menu.Emotes.Picture.Custom" xml:space="preserve">
+    <value>Custom picture (stored in Lithstrap)</value>
+  </data>
+  <data name="Menu.Emotes.Picture.Choose" xml:space="preserve">
+    <value>Choose picture</value>
+  </data>
+  <data name="Menu.Emotes.Picture.Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Menu.Emotes.Picture.FileFilter" xml:space="preserve">
+    <value>Image files</value>
+  </data>
+  <data name="Menu.Emotes.Picture.Adjust" xml:space="preserve">
+    <value>Adjust</value>
+  </data>
+  <data name="Menu.Emotes.Picture.CenterShort" xml:space="preserve">
+    <value>Centre picture</value>
+  </data>
+  <data name="Menu.Emotes.Picture.BackgroundShort" xml:space="preserve">
+    <value>Background picture</value>
+  </data>
+  <data name="Menu.Emotes.Picture.Size" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Menu.Emotes.Picture.Rotation" xml:space="preserve">
+    <value>Rotation</value>
+  </data>
+  <data name="Menu.Emotes.Picture.Opacity" xml:space="preserve">
+    <value>Picture opacity</value>
+  </data>
+  <data name="Menu.Emotes.Picture.ResetPosition" xml:space="preserve">
+    <value>Reset position</value>
+  </data>
+  <data name="Menu.Emotes.Section.Options" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="Menu.Emotes.Option.RecolorEditor" xml:space="preserve">
+    <value>Recolor emote editor</value>
+  </data>
+  <data name="Menu.Emotes.Option.RecolorEditorDescription" xml:space="preserve">
+    <value>Also restyle the wheel textures used in the Roblox emote editor.</value>
+  </data>
+  <data name="Menu.Emotes.Option.RecolorIcons" xml:space="preserve">
+    <value>Recolor emote icons</value>
+  </data>
+  <data name="Menu.Emotes.Option.RecolorIconsDescription" xml:space="preserve">
+    <value>Tint the emote button and menu icons to the icon color.</value>
+  </data>
+  <data name="Menu.Emotes.Apply.Ready" xml:space="preserve">
+    <value>Ready. Pick a theme and press Apply.</value>
+  </data>
+  <data name="Menu.Emotes.Apply.Apply" xml:space="preserve">
+    <value>Apply theme</value>
+  </data>
+  <data name="Menu.Emotes.Apply.Regenerate" xml:space="preserve">
+    <value>Regenerate theme</value>
+  </data>
+  <data name="Menu.Emotes.Apply.Applying" xml:space="preserve">
+    <value>Generating emote textures...</value>
+  </data>
+  <data name="Menu.Emotes.Apply.Applied" xml:space="preserve">
+    <value>Generated {0} textures. Relaunch Roblox to see the theme.</value>
+  </data>
+  <data name="Menu.Emotes.Apply.LastApplied" xml:space="preserve">
+    <value>Theme applied {0}. Press Regenerate after changing settings.</value>
+  </data>
+  <data name="Menu.Emotes.Apply.Failed" xml:space="preserve">
+    <value>Could not apply the theme: {0}</value>
+  </data>
+  <data name="Menu.Emotes.Apply.Cancelled" xml:space="preserve">
+    <value>Cancelled. No changes were made.</value>
+  </data>
+  <data name="Menu.Emotes.Apply.Removed" xml:space="preserve">
+    <value>Theme removed. Relaunch Roblox to restore the default emote wheel.</value>
+  </data>
+  <data name="Menu.Emotes.Preview.Original" xml:space="preserve">
+    <value>Original</value>
+  </data>
+  <data name="Menu.Emotes.Preview.Themed" xml:space="preserve">
+    <value>Themed</value>
+  </data>
+  <data name="Menu.Emotes.Preview.Hint" xml:space="preserve">
+    <value>Drag on the themed preview to move the selected picture; scroll to resize.</value>
+  </data>
+  <data name="Menu.Emotes.Preview.InvalidColor" xml:space="preserve">
+    <value>One of the colour values is not a valid hex color (for example #4FA8FF).</value>
+  </data>
+  <data name="Menu.Emotes.Preview.NoTextures" xml:space="preserve">
+    <value>No installed Roblox emote textures were found yet. Launch Roblox once through Lithstrap, then reopen this page.</value>
+  </data>
+  <data name="Menu.Emotes.NoTextures" xml:space="preserve">
+    <value>No installed Roblox emote textures were found. Launch Roblox once through Lithstrap and try again.</value>
+  </data>
+  <data name="Menu.Emotes.NoneFound" xml:space="preserve">
+    <value>None of the emote textures could be restyled.</value>
+  </data>
 </root>

@@ -28,6 +28,7 @@ If you found any bugs, [open an issue here][repo-new-issue].
 - Roblox page: recording and screenshot switches, crash-handler suppression,
   launch confirmation, and Lithstrap's own Discord presence
 - Custom death sound, cursor and shift lock icon
+- Emote Wheel page: colour themes, live preview, and custom centre/background pictures
 - Discord Rich Presence
 - Custom bootstrapper dialogs and themes
 
