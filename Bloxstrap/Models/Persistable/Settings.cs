@@ -66,7 +66,8 @@ namespace Bloxstrap.Models.Persistable
 
         // Roblox page
         // Roblox spawns a crash handler per player and does not always reap it.
-        // Killing them at launch is what frees the handles and the working set.
+        // The binary is swapped for a stub that exits at once, and the reaper
+        // clears any real handler left over from before the swap.
         public bool CloseCrashHandler { get; set; } = true;
         // Launching a second instance used to close the first one with no way
         // back. With this on, the user is asked before anything is killed.

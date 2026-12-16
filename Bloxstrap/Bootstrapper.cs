@@ -303,7 +303,12 @@ namespace Bloxstrap
                 // spawned per player and hold the dump directory and their
                 // working set for as long as they live.
                 if (!IsStudioLaunch)
+                {
                     CloseCrashHandlers();
+                    // Cover the gap between the player starting and the watcher
+                    // taking over. The client spawns its handler immediately.
+                    CrashHandlerReaper.Start();
+                }
 
                 if (_cancelTokenSource.IsCancellationRequested)
                     return;
@@ -335,6 +340,9 @@ namespace Bloxstrap
                     else if (!allModificationsApplied)
                         Frontend.ShowBalloonTip(Strings.Bootstrapper_ModificationsFailed_Title, Strings.Bootstrapper_ModificationsFailed_Message, ToolTipIcon.Warning);
                 }
+
+                if (!IsStudioLaunch)
+                    CrashHandlerReaper.Start();
 
                 await StartRoblox();
             }
@@ -1640,6 +1648,9 @@ namespace Bloxstrap
             }
 
             App.Logger.WriteLine(LOG_IDENT, $"Finished checking file mods");
+
+            if (!IsStudioLaunch)
+                CrashHandlerReaper.ApplyBinaryPolicy(_latestVersionDirectory);
 
             if (!success)
                 App.Logger.WriteLine(LOG_IDENT, "Failed to apply all modifications");

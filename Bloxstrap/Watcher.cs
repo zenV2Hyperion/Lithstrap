@@ -117,12 +117,14 @@ namespace Bloxstrap
             if (!_lock.IsAcquired || _watcherData is null)
                 return;
 
+            // Start the reaper before anything that can block. ActivityWatcher
+            // replays the whole log synchronously on open, which used to hold
+            // the reaper back for 15 seconds after the client had spawned its
+            // crash handler.
+            CrashHandlerReaper.Start();
+
             ActivityWatcher?.Start();
             WindowManipulation?.Start();
-
-            // Lives for exactly as long as the game does, which is exactly what
-            // the crash handler reaper needs.
-            CrashHandlerReaper.Start();
 
             while (Utilities.GetProcessesSafe().Any(x => x.Id == _watcherData.ProcessId))
                 await Task.Delay(1000);

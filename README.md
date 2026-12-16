@@ -25,7 +25,7 @@ If you found any bugs, [open an issue here][repo-new-issue].
 - Global Basic Settings editor
   - Frame rate cap, quality levels, and the rest of the client settings file
 - Channel switcher, cache cleaner, mod presets and shortcut management
-- Roblox page: recording and screenshot switches, crash-handler cleanup,
+- Roblox page: recording and screenshot switches, crash-handler suppression,
   launch confirmation, and Lithstrap's own Discord presence
 - Custom death sound, cursor and shift lock icon
 - Discord Rich Presence

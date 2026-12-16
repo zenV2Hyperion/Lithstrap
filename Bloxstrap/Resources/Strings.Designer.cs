@@ -5358,7 +5358,7 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Closes RobloxCrashHandler.exe before launch and keeps it closed while you play. It isn&apos;t needed to play and holds memory until reboot..
+        ///   Looks up a localized string similar to Stops Roblox from starting RobloxCrashHandler.exe and closes any copy already running. It isn&apos;t needed to play and holds memory until reboot..
         /// </summary>
         public static string Menu_Roblox_CloseCrashHandler_Description {
             get {
