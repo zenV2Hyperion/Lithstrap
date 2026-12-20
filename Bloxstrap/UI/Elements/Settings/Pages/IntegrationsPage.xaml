@@ -13,9 +13,7 @@
       Title="IntegrationsPage"
       Scrollable="True">
     <StackPanel Margin="0,0,14,14">
-        <TextBlock Text="{x:Static resources:Strings.Menu_Integrations_Description}" FontSize="14" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-
-        <TextBlock Text="{x:Static resources:Strings.Menu_Integrations_ActivityTracking}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
+        <TextBlock Text="{x:Static resources:Strings.Menu_Integrations_ActivityTracking}" FontSize="20" FontWeight="Medium" />
 
         <controls:OptionControl 
             Header="{x:Static resources:Strings.Menu_Integrations_EnableActivityTracking_Title}" 
@@ -118,6 +116,30 @@
                     </DataTemplate>
                 </ComboBox.ItemTemplate>
             </ComboBox>
+        </controls:OptionControl>
+        <controls:OptionControl
+            Header="Theme Preset"
+            Description="Pick a ready-made look for the Roblox app, or choose Custom to set your own colours.">
+            <ComboBox Width="200" Padding="10,5,10,5" ItemsSource="{Binding RobloxAppThemePresets, Mode=OneTime}" DisplayMemberPath="Name" SelectedValuePath="Id" SelectedValue="{Binding RobloxAppThemePreset, Mode=TwoWay}" />
+        </controls:OptionControl>
+        <controls:OptionControl
+            Header="Icon Color"
+            Description="Tint the Roblox app's icon set. Enter a hex colour like #FFFFFF or #FFB000.">
+            <ui:TextBox Width="160" Padding="8,5,8,5" PlaceholderText="#FFFFFF" Text="{Binding RobloxAppIconColor, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        </controls:OptionControl>
+        <controls:OptionControl
+            Header="Accent Color"
+            Description="Tint the Roblox app's blue buttons, loading indicators and dots. Enter a hex colour like #00A2FF.">
+            <ui:TextBox Width="160" Padding="8,5,8,5" PlaceholderText="#00A2FF" Text="{Binding RobloxAppAccentColor, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        </controls:OptionControl>
+        <controls:OptionControl
+            Header="App Background Image"
+            Description="Show a picture of your choice as the Roblox app's home background.">
+            <StackPanel Orientation="Horizontal">
+                <ui:TextBox Width="280" Padding="8,5,8,5" Text="{Binding RobloxAppBackgroundImage, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <ui:Button Height="32" Margin="6,0,0,0" Icon="ImageMultiple24" Content="Browse" Command="{Binding BrowseRobloxAppBackgroundImageCommand, Mode=OneTime}" />
+                <ui:Button Height="32" Margin="6,0,0,0" Icon="Delete24" Content="Clear" IsEnabled="{Binding HasRobloxAppBackgroundImage, Mode=OneWay}" Command="{Binding ClearRobloxAppBackgroundImageCommand, Mode=OneTime}" />
+            </StackPanel>
         </controls:OptionControl>
 
         <TextBlock Text="{x:Static resources:Strings.Menu_Integrations_Custom_Title}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />

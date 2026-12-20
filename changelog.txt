@@ -1,0 +1,27 @@
+Lithstrap 1.0.5
+
+New settings UI:
+- Grouped sidebar with Core and Configuration sections
+- Page header with icon, title and description
+- Search moved to the top bar with a version pill beside it
+- Rounded card controls and a fixed bottom action bar
+- Redesigned dark and light themes with consistent spacing and corners
+- Roblox tab with its own Roblox logo icon in the sidebar
+- Auto-transparent acrylic window backdrop that picks up the desktop behind it
+- Custom background image for the settings window, picked from Appearance
+- Roblox app theme presets (2016, 2020, 2024) with custom icon and accent colours
+- Custom background image for the Roblox app
+
+Mods:
+- Skybox presets (Classic Blue, Sunset, Night Sky, Aurora, Deep Space) and custom panorama import
+- Crosshair overlay with shape, size, gap, thickness, colour and opacity controls
+- Extra cursor sets (Clean, Crosshair, Dot, White dot, Tiny dot) drawn on demand
+- Sprite generator on the Mod Generator tab with live preview and PNG export
+
+Emote Wheel:
+- New Emote Wheel page for restyling the Roblox emote menu
+- Eight ready-made presets with custom colour and hex controls
+- Live Original and Themed preview
+- Custom centre and background pictures with drag, scroll and opacity controls
+- Icon and editor texture recolouring
+- Apply, regenerate and remove with original texture caching

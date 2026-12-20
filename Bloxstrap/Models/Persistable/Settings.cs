@@ -22,11 +22,17 @@ namespace Bloxstrap.Models.Persistable
         // PLEASE DONT FORGET TO TURN THIS OFF !!!!
         public bool UseAcrylicBackground { get; set; } = false;
         public byte AcrylicBackgroundOpacity { get; set; } = 165;
+        // Path to the picture painted behind the settings window. Empty hides the layer.
+        public string CustomBackgroundImage { get; set; } = "";
         public bool ForceLocalData { get; set; } = false;
         public bool CheckForUpdates { get; set; } = true;
         public bool ConfirmLaunches { get; set; } = true;
         public bool EnableRobloxBackgroundApp { get; set; } = false;
         public RobloxTheme RobloxTheme { get; set; } = RobloxTheme.Default;
+        public string RobloxAppThemePreset { get; set; } = "default";
+        public string RobloxAppIconColor { get; set; } = "#FFFFFF";
+        public string RobloxAppAccentColor { get; set; } = "#00A2FF";
+        public string RobloxAppBackgroundImage { get; set; } = "";
         public string Locale { get; set; } = "nil";
         public bool ForceRobloxLanguage { get; set; } = false;
         public bool UseFastFlagManager { get; set; } = true;
@@ -81,5 +87,20 @@ namespace Bloxstrap.Models.Persistable
         public string CustomDeathSound { get; set; } = "";
         public string CustomCursor { get; set; } = "";
         public string CustomShiftLockIcon { get; set; } = "";
+
+        // skybox mod: "off", a preset id, or "custom" with CustomSkyboxImage set
+        public string SkyboxPreset { get; set; } = "off";
+        public string CustomSkyboxImage { get; set; } = "";
+
+        // crosshair overlay shown while the client is focused
+        public bool Crosshair { get; set; } = false;
+        public int CrosshairShape { get; set; } = 0;
+        public int CrosshairSize { get; set; } = 14;
+        public int CrosshairGap { get; set; } = 4;
+        public int CrosshairThickness { get; set; } = 2;
+        public double CrosshairOpacity { get; set; } = 1.0;
+        public string CrosshairColor { get; set; } = "#00FF00";
+        public string CrosshairOutlineColor { get; set; } = "#000000";
+        public int CrosshairOutlineThickness { get; set; } = 1;
     }
 }

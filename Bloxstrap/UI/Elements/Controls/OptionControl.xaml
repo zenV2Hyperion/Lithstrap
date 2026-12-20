@@ -10,7 +10,12 @@
              mc:Ignorable="d" 
              x:Name="Control"
              d:DesignHeight="450" d:DesignWidth="800">
-    <ui:Card Margin="0,8,0,0">
+    <ui:Card Margin="0,8,0,0" Padding="16,13,16,12">
+        <ui:Card.Style>
+            <Style TargetType="{x:Type ui:Card}" BasedOn="{StaticResource {x:Type ui:Card}}">
+                <Setter Property="Border.CornerRadius" Value="4" />
+            </Style>
+        </ui:Card.Style>
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />

@@ -48,7 +48,7 @@ namespace Bloxstrap.Extensions
                     }
                 }
 
-                return customIcon ?? Properties.Resources.IconBloxstrap;
+                return customIcon ?? Properties.Resources.Icon2022;
             }
 
             return icon switch
@@ -60,7 +60,8 @@ namespace Bloxstrap.Extensions
                 RobloxIcon.Icon2017 => Properties.Resources.Icon2017,
                 RobloxIcon.Icon2019 => Properties.Resources.Icon2019,
                 RobloxIcon.Icon2022 => Properties.Resources.Icon2022,
-                _ => Properties.Resources.IconBloxstrap
+                // IconDefault is the current Roblox icon, not the fork's logo.
+                _ => Properties.Resources.Icon2022
             };
         }
     }

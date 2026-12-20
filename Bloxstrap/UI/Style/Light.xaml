@@ -1,11 +1,14 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Lithstrap light: silver surfaces, near-white cards, logo red accent.
+    <!-- Lithstrap light: silver surfaces, near-white cards, blue accent.
          These land after Wpf.Ui's theme dictionary, so a DynamicResource lookup
          in a control template finds ours first. Both the colour and the brush
          are redefined - templates that use the brush key already built it from
          the stock colour at load time. -->
     <Color x:Key="ApplicationBackgroundColor">#FFF1F1F4</Color>
+    <Color x:Key="WindowBackgroundColorPrimary">#FFE9E9EF</Color>
+    <Color x:Key="WindowBackgroundColorSecondary">#FFFFFFFF</Color>
+    <Color x:Key="WindowBackgroundColorThird">#FFE9E9EF</Color>
     <Color x:Key="SolidBackgroundFillColorBase">#FFF1F1F4</Color>
     <Color x:Key="SolidBackgroundFillColorSecondary">#FFE9E9EE</Color>
     <Color x:Key="SolidBackgroundFillColorTertiary">#FFE2E2E8</Color>
@@ -23,23 +26,26 @@
     <Color x:Key="TextFillColorTertiary">#FF7A7A88</Color>
 
     <!-- Accent ramp. Wpf.Ui's Primary button and progress bar read
-         SystemAccentColorSecondary, so that key has to be the brand red
+         SystemAccentColorSecondary, so that key has to be the accent
          itself, not a tint of it. Primary is the pressed/darker step,
          Tertiary the hover/light step. Declaring these here beats
          Accent.Apply(), which mutates Application.Current.Resources after
          this dictionary has already been merged into a window. -->
-    <Color x:Key="SystemAccentColor">#FFF9042C</Color>
-    <Color x:Key="SystemAccentColorPrimary">#FFD40022</Color>
-    <Color x:Key="SystemAccentColorSecondary">#FFF9042C</Color>
-    <Color x:Key="SystemAccentColorTertiary">#FFFF657D</Color>
-    <Color x:Key="AccentFillColorDefault">#FFF9042C</Color>
-    <Color x:Key="AccentFillColorSecondary">#E6F9042C</Color>
-    <Color x:Key="AccentFillColorTertiary">#B3F9042C</Color>
-    <Color x:Key="TextOnAccentFillColorPrimary">#FFFFFFFF</Color>
-    <Color x:Key="TextOnAccentFillColorSecondary">#FFFFFFFF</Color>
-    <Color x:Key="TextOnAccentFillColorDisabled">#FFA8A8B6</Color>
+    <Color x:Key="SystemAccentColor">#FF3DABFF</Color>
+    <Color x:Key="SystemAccentColorPrimary">#FF2B9BF0</Color>
+    <Color x:Key="SystemAccentColorSecondary">#FF3DABFF</Color>
+    <Color x:Key="SystemAccentColorTertiary">#FF5CB8FF</Color>
+    <Color x:Key="AccentFillColorDefault">#FF3DABFF</Color>
+    <Color x:Key="AccentFillColorSecondary">#CC3DABFF</Color>
+    <Color x:Key="AccentFillColorTertiary">#993DABFF</Color>
+    <Color x:Key="TextOnAccentFillColorPrimary">#FF000000</Color>
+    <Color x:Key="TextOnAccentFillColorSecondary">#CC000000</Color>
+    <Color x:Key="TextOnAccentFillColorDisabled">#FF7A7A88</Color>
 
     <SolidColorBrush x:Key="ApplicationBackgroundBrush" Color="{StaticResource ApplicationBackgroundColor}" />
+    <SolidColorBrush x:Key="WindowBackgroundBrushPrimary" Color="{StaticResource WindowBackgroundColorPrimary}" />
+    <SolidColorBrush x:Key="WindowBackgroundBrushSecondary" Color="{StaticResource WindowBackgroundColorSecondary}" />
+    <SolidColorBrush x:Key="WindowBackgroundBrushTertiary" Color="{StaticResource WindowBackgroundColorThird}" />
     <SolidColorBrush x:Key="SolidBackgroundFillColorBaseBrush" Color="{StaticResource SolidBackgroundFillColorBase}" />
     <SolidColorBrush x:Key="SolidBackgroundFillColorSecondaryBrush" Color="{StaticResource SolidBackgroundFillColorSecondary}" />
     <SolidColorBrush x:Key="SolidBackgroundFillColorTertiaryBrush" Color="{StaticResource SolidBackgroundFillColorTertiary}" />
@@ -63,15 +69,54 @@
     <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="{StaticResource AccentFillColorDefault}" />
     <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="{StaticResource AccentFillColorSecondary}" />
     <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="{StaticResource AccentFillColorTertiary}" />
-    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="{StaticResource SystemAccentColorSecondary}" />
+    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="{StaticResource SystemAccentColor}" />
     <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="{StaticResource SystemAccentColorTertiary}" />
     <SolidColorBrush x:Key="AccentTextFillColorTertiaryBrush" Color="{StaticResource SystemAccentColorPrimary}" />
     <SolidColorBrush x:Key="AccentFillColorSelectedTextBackgroundBrush" Color="{StaticResource SystemAccentColor}" />
     <SolidColorBrush x:Key="SystemFillColorAttentionBrush" Color="{StaticResource SystemAccentColor}" />
 
+    <SolidColorBrush x:Key="ControlElevationBorderBrush" Color="#FFD5D5DE" />
+
+    <!-- Settings shell surfaces. Kept in the theme dictionary so a dark/light
+         swap updates the shell at the same moment as the controls. -->
+    <CornerRadius x:Key="ControlCornerRadius">4</CornerRadius>
+    <SolidColorBrush x:Key="TitleBarBackgroundBrush" Color="#FFEAEAEF" />
+    <LinearGradientBrush x:Key="SidebarBackgroundBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#FFEAEAEF" />
+        <GradientStop Offset="1" Color="#FFE4E4EA" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="SidebarBorderBrush" Color="#FFD5D5DE" />
+    <SolidColorBrush x:Key="SidebarHoverBrush" Color="#FFE0E0E8" />
+    <SolidColorBrush x:Key="SidebarSelectedBrush" Color="#FFDBDBE3" />
+    <SolidColorBrush x:Key="SidebarTextBrush" Color="#FF2A2A34" />
+    <SolidColorBrush x:Key="SidebarIconBrush" Color="#FF5A5A68" />
+    <SolidColorBrush x:Key="SidebarSelectedIconBrush" Color="#FF14141A" />
+    <SolidColorBrush x:Key="SidebarHeaderBrush" Color="#FF7A7A88" />
+    <SolidColorBrush x:Key="SidebarDividerBrush" Color="#FFD5D5DE" />
+    <SolidColorBrush x:Key="ContentBackgroundBrush" Color="#FFF1F1F4" />
+    <SolidColorBrush x:Key="HeaderBackgroundBrush" Color="#FFF1F1F4" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#263DABFF" />
+    <SolidColorBrush x:Key="CardSurfaceBrush" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="CardStrokeBrush" Color="#FFD5D5DE" />
+    <SolidColorBrush x:Key="BottomBarBackgroundBrush" Color="#FFE9E9EE" />
+    <SolidColorBrush x:Key="BottomBarBorderBrush" Color="#FFD5D5DE" />
+    <SolidColorBrush x:Key="SearchBackgroundBrush" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="SearchBorderBrush" Color="#FFD5D5DE" />
+    <SolidColorBrush x:Key="VersionChipBackgroundBrush" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="VersionChipBorderBrush" Color="#FFD5D5DE" />
+    <SolidColorBrush x:Key="InfoIconBrush" Color="#FF2196F3" />
+    <SolidColorBrush x:Key="FloatingButtonBackgroundBrush" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="FloatingButtonBorderBrush" Color="#FFD5D5DE" />
+    <SolidColorBrush x:Key="SecondaryButtonBackgroundBrush" Color="#FFFAFAFC" />
+    <SolidColorBrush x:Key="SecondaryButtonBorderBrush" Color="#FFD5D5DE" />
+    <SolidColorBrush x:Key="PanelBackgroundBrush" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="PanelTabBorderBrush" Color="#FFD5D5DE" />
+    <SolidColorBrush x:Key="PanelTabInactiveBrush" Color="#FFF3F3F6" />
+    <SolidColorBrush x:Key="PanelSelectedTabBrush" Color="#FFFFFFFF" />
+
     <SolidColorBrush x:Key="NewTextEditorBackground" Color="#FFFFFFFF" />
     <SolidColorBrush x:Key="NewTextEditorForeground" Color="#FF14141A" />
-    <SolidColorBrush x:Key="NewTextEditorLink" Color="#FFF9042C" />
+    <SolidColorBrush x:Key="NewTextEditorLink" Color="#FF3DABFF" />
 
     <Style x:Key="SquareProgressBarStyle" TargetType="ProgressBar" BasedOn="{StaticResource {x:Type ProgressBar}}">
         <Setter Property="Template">

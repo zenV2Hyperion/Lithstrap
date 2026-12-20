@@ -1,4 +1,5 @@
-﻿using Bloxstrap.UI.Elements.Controls;
+﻿using Bloxstrap.Integrations;
+using Bloxstrap.UI.Elements.Controls;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Win32;
 using System.Collections.ObjectModel;
@@ -24,6 +25,102 @@ namespace Bloxstrap.UI.ViewModels.Settings
         {
             get => App.Settings.Prop.RobloxTheme;
             set => App.Settings.Prop.RobloxTheme = value;
+        }
+
+        public IReadOnlyList<RobloxAppThemePreset> RobloxAppThemePresets => RobloxAppTheming.Presets;
+
+        public string RobloxAppThemePreset
+        {
+            get => App.Settings.Prop.RobloxAppThemePreset;
+            set
+            {
+                App.Settings.Prop.RobloxAppThemePreset = value;
+
+                RobloxAppThemePreset preset = RobloxAppTheming.GetPreset(value);
+
+                if (preset.Id != RobloxAppTheming.CustomThemeId)
+                {
+                    App.Settings.Prop.RobloxAppIconColor = String.IsNullOrWhiteSpace(preset.IconColor) ? "#FFFFFF" : preset.IconColor;
+                    App.Settings.Prop.RobloxAppAccentColor = String.IsNullOrWhiteSpace(preset.AccentColor) ? "#00A2FF" : preset.AccentColor;
+
+                    if (preset.AppTheme is RobloxTheme appTheme)
+                    {
+                        App.Settings.Prop.RobloxTheme = appTheme;
+                        OnPropertyChanged(nameof(RobloxTheme));
+                    }
+                }
+
+                OnPropertyChanged(nameof(RobloxAppThemePreset));
+                OnPropertyChanged(nameof(IsCustomRobloxAppTheme));
+                OnPropertyChanged(nameof(RobloxAppIconColor));
+                OnPropertyChanged(nameof(RobloxAppAccentColor));
+            }
+        }
+
+        public bool IsCustomRobloxAppTheme => String.Equals(App.Settings.Prop.RobloxAppThemePreset, RobloxAppTheming.CustomThemeId, StringComparison.OrdinalIgnoreCase);
+
+        public string RobloxAppIconColor
+        {
+            get => App.Settings.Prop.RobloxAppIconColor;
+            set
+            {
+                App.Settings.Prop.RobloxAppIconColor = value;
+                SwitchToCustomRobloxAppTheme();
+                OnPropertyChanged(nameof(RobloxAppIconColor));
+            }
+        }
+
+        public string RobloxAppAccentColor
+        {
+            get => App.Settings.Prop.RobloxAppAccentColor;
+            set
+            {
+                App.Settings.Prop.RobloxAppAccentColor = value;
+                SwitchToCustomRobloxAppTheme();
+                OnPropertyChanged(nameof(RobloxAppAccentColor));
+            }
+        }
+
+        public string RobloxAppBackgroundImage
+        {
+            get => App.Settings.Prop.RobloxAppBackgroundImage;
+            set
+            {
+                App.Settings.Prop.RobloxAppBackgroundImage = value;
+                OnPropertyChanged(nameof(RobloxAppBackgroundImage));
+                OnPropertyChanged(nameof(HasRobloxAppBackgroundImage));
+            }
+        }
+
+        public bool HasRobloxAppBackgroundImage => !String.IsNullOrWhiteSpace(App.Settings.Prop.RobloxAppBackgroundImage);
+
+        public ICommand BrowseRobloxAppBackgroundImageCommand => new RelayCommand(BrowseRobloxAppBackgroundImage);
+        public ICommand ClearRobloxAppBackgroundImageCommand => new RelayCommand(ClearRobloxAppBackgroundImage);
+
+        private void SwitchToCustomRobloxAppTheme()
+        {
+            if (IsCustomRobloxAppTheme)
+                return;
+
+            App.Settings.Prop.RobloxAppThemePreset = RobloxAppTheming.CustomThemeId;
+            OnPropertyChanged(nameof(RobloxAppThemePreset));
+            OnPropertyChanged(nameof(IsCustomRobloxAppTheme));
+        }
+
+        private void BrowseRobloxAppBackgroundImage()
+        {
+            var dialog = new OpenFileDialog
+            {
+                Filter = "Image Files|*.png;*.jpg;*.jpeg;*.bmp;*.gif|All Files|*.*"
+            };
+
+            if (dialog.ShowDialog() == true)
+                RobloxAppBackgroundImage = dialog.FileName;
+        }
+
+        private void ClearRobloxAppBackgroundImage()
+        {
+            RobloxAppBackgroundImage = "";
         }
 
         public ICommand AddIntegrationCommand => new RelayCommand(AddIntegration);

@@ -6085,5 +6085,401 @@ namespace Bloxstrap.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Continue Playing.
+        /// </summary>
+        public static string Menu_Sidebar_ContinuePlaying {
+            get {
+                return ResourceManager.GetString("Menu.Sidebar.ContinuePlaying", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Browser.
+        /// </summary>
+        public static string Menu_Sidebar_Browser {
+            get {
+                return ResourceManager.GetString("Menu.Sidebar.Browser", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to FastFlag Settings.
+        /// </summary>
+        public static string Menu_Sidebar_FastFlagSettings {
+            get {
+                return ResourceManager.GetString("Menu.Sidebar.FastFlagSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Global.
+        /// </summary>
+        public static string Menu_Sidebar_Global {
+            get {
+                return ResourceManager.GetString("Menu.Sidebar.Global", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preset Mod.
+        /// </summary>
+        public static string Menu_Mods_Tab_PresetMod {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Tab.PresetMod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mod Generator (BETA).
+        /// </summary>
+        public static string Menu_Mods_Tab_ModGenerator {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Tab.ModGenerator", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Find Mods.
+        /// </summary>
+        public static string Menu_Mods_FindMods_Title {
+            get {
+                return ResourceManager.GetString("Menu.Mods.FindMods.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search for mods on the Lithstrap GitHub repository..
+        /// </summary>
+        public static string Menu_Mods_FindMods_Description {
+            get {
+                return ResourceManager.GetString("Menu.Mods.FindMods.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to UI Overlays.
+        /// </summary>
+        public static string Menu_Mods_UIOverlays_Title {
+            get {
+                return ResourceManager.GetString("Menu.Mods.UIOverlays.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Configure UI overlays and Custom Crosshair overlay.
+        /// </summary>
+        public static string Menu_Mods_UIOverlays_Description {
+            get {
+                return ResourceManager.GetString("Menu.Mods.UIOverlays.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to UI overlays are not available in this version of Lithstrap..
+        /// </summary>
+        public static string Menu_Mods_UIOverlays_Unavailable {
+            get {
+                return ResourceManager.GetString("Menu.Mods.UIOverlays.Unavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Mod Generator is not available in this version of Lithstrap..
+        /// </summary>
+        public static string Menu_Mods_ModGenerator_Unavailable {
+            get {
+                return ResourceManager.GetString("Menu.Mods.ModGenerator.Unavailable", resourceCulture);
+            }
+        }
+        
+        public static string Enums_CursorType_Clean {
+            get {
+                return ResourceManager.GetString("Enums.CursorType.Clean", resourceCulture);
+            }
+        }
+        
+        public static string Enums_CursorType_Crosshair {
+            get {
+                return ResourceManager.GetString("Enums.CursorType.Crosshair", resourceCulture);
+            }
+        }
+        
+        public static string Enums_CursorType_Dot {
+            get {
+                return ResourceManager.GetString("Enums.CursorType.Dot", resourceCulture);
+            }
+        }
+        
+        public static string Enums_CursorType_WhiteDot {
+            get {
+                return ResourceManager.GetString("Enums.CursorType.WhiteDot", resourceCulture);
+            }
+        }
+        
+        public static string Enums_CursorType_TinyDot {
+            get {
+                return ResourceManager.GetString("Enums.CursorType.TinyDot", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Skybox_Title {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Skybox.Title", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Skybox_Description {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Skybox.Description", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Skybox_Preset {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Skybox.Preset", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Skybox_PresetDescription {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Skybox.PresetDescription", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Skybox_CustomImage {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Skybox.CustomImage", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Skybox_CustomImageDescription {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Skybox.CustomImageDescription", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Skybox_ImageNone {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Skybox.ImageNone", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Skybox_ChooseImage {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Skybox.ChooseImage", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Skybox_RemoveImage {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Skybox.RemoveImage", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Crosshair_Title {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Crosshair.Title", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Crosshair_Description {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Crosshair.Description", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Crosshair_Enable {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Crosshair.Enable", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Crosshair_EnableDescription {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Crosshair.EnableDescription", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Crosshair_Shape {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Crosshair.Shape", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Crosshair_Size {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Crosshair.Size", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Crosshair_Gap {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Crosshair.Gap", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Crosshair_Thickness {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Crosshair.Thickness", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Crosshair_Fill {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Crosshair.Fill", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Crosshair_Outline {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Crosshair.Outline", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Crosshair_OutlineThickness {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Crosshair.OutlineThickness", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Crosshair_Opacity {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Crosshair.Opacity", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Crosshair_Preview {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Crosshair.Preview", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Crosshair_ShapeCross {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Crosshair.ShapeCross", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Crosshair_ShapeDot {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Crosshair.ShapeDot", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_Crosshair_ShapeCircle {
+            get {
+                return ResourceManager.GetString("Menu.Mods.Crosshair.ShapeCircle", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_ModGenerator_Title {
+            get {
+                return ResourceManager.GetString("Menu.Mods.ModGenerator.Title", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_ModGenerator_Description {
+            get {
+                return ResourceManager.GetString("Menu.Mods.ModGenerator.Description", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_ModGenerator_Preset {
+            get {
+                return ResourceManager.GetString("Menu.Mods.ModGenerator.Preset", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_ModGenerator_CellSize {
+            get {
+                return ResourceManager.GetString("Menu.Mods.ModGenerator.CellSize", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_ModGenerator_Columns {
+            get {
+                return ResourceManager.GetString("Menu.Mods.ModGenerator.Columns", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_ModGenerator_Rows {
+            get {
+                return ResourceManager.GetString("Menu.Mods.ModGenerator.Rows", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_ModGenerator_Padding {
+            get {
+                return ResourceManager.GetString("Menu.Mods.ModGenerator.Padding", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_ModGenerator_Scale {
+            get {
+                return ResourceManager.GetString("Menu.Mods.ModGenerator.Scale", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_ModGenerator_Fill {
+            get {
+                return ResourceManager.GetString("Menu.Mods.ModGenerator.Fill", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_ModGenerator_Accent {
+            get {
+                return ResourceManager.GetString("Menu.Mods.ModGenerator.Accent", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_ModGenerator_Outline {
+            get {
+                return ResourceManager.GetString("Menu.Mods.ModGenerator.Outline", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_ModGenerator_OutlineThickness {
+            get {
+                return ResourceManager.GetString("Menu.Mods.ModGenerator.OutlineThickness", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_ModGenerator_Transparent {
+            get {
+                return ResourceManager.GetString("Menu.Mods.ModGenerator.Transparent", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_ModGenerator_Background {
+            get {
+                return ResourceManager.GetString("Menu.Mods.ModGenerator.Background", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_ModGenerator_Preview {
+            get {
+                return ResourceManager.GetString("Menu.Mods.ModGenerator.Preview", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_ModGenerator_Export {
+            get {
+                return ResourceManager.GetString("Menu.Mods.ModGenerator.Export", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_ModGenerator_Exported {
+            get {
+                return ResourceManager.GetString("Menu.Mods.ModGenerator.Exported", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Mods_ModGenerator_Error {
+            get {
+                return ResourceManager.GetString("Menu.Mods.ModGenerator.Error", resourceCulture);
+            }
+        }
+        
     }
 }

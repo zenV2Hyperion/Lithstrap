@@ -12,8 +12,6 @@
       Title="GBSEditor"
       Scrollable="True">
     <StackPanel Margin="0,0,14,14">
-        <TextBlock Margin="0,0,0,8" Text="{x:Static resources:Strings.Menu_GBSEditor_Description}" FontSize="14" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-
         <controls:OptionControl 
             Header="{x:Static resources:Strings.Menu_GBSEditor_ReadOnly_Title}" 
             Description="{x:Static resources:Strings.Menu_GBSEditor_ReadOnly_Description}">

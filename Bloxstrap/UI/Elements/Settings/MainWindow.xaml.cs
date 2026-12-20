@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media.Imaging;
 
 using Wpf.Ui.Controls.Interfaces;
 using Wpf.Ui.Mvvm.Contracts;
@@ -40,6 +42,11 @@ namespace Bloxstrap.UI.Elements.Settings
 
             App.Logger.WriteLine("MainWindow", "Initializing settings window");
 
+            VersionText.Text = $"v{App.Version}";
+            RefreshCustomBackground();
+            UpdatePageHeader(typeof(RobloxPage));
+            RootFrame.Navigated += (_, e) => UpdatePageHeader(e.Content?.GetType());
+
             if (showAlreadyRunningWarning)
                 ShowAlreadyRunningSnackbar();
 
@@ -72,6 +79,11 @@ namespace Bloxstrap.UI.Elements.Settings
                 INavigationItem? currentPage = RootNavigation.Current;
 
                 App.State.Prop.LastPage = currentPage?.PageType.FullName!;
+
+                // The editor is a child of FastFlags, so keep FastFlags lit in
+                // the sidebar while the editor page is open.
+                if (currentPage?.PageType == typeof(FastFlagEditorPage))
+                    fastflags.IsActive = true;
             }
 
             // run scraper
@@ -82,6 +94,35 @@ namespace Bloxstrap.UI.Elements.Settings
                     BuildSearchIndexAutomatically();
                 }, System.Windows.Threading.DispatcherPriority.Background);
             };
+        }
+
+        private void UpdatePageHeader(Type? pageType)
+        {
+            if (pageType is null)
+                return;
+
+            (string title, string description, SymbolRegular icon) = pageType switch
+            {
+                Type t when t == typeof(RobloxPage) => (Strings.Menu_Roblox_Title, Strings.Menu_Roblox_Description, SymbolRegular.Play24),
+                Type t when t == typeof(IntegrationsPage) => (Strings.Menu_Integrations_Title, Strings.Menu_Integrations_Description, SymbolRegular.Add16),
+                Type t when t == typeof(BehaviourPage) => (Strings.Common_Deployment, Strings.Menu_Behaviour_Description, SymbolRegular.PlaySettings20),
+                Type t when t == typeof(ChannelPage) => (Strings.Menu_Sidebar_Browser, Strings.Menu_Channel_Description, SymbolRegular.Server20),
+                Type t when t == typeof(ModsPage) => (Strings.Menu_Mods_Title, Strings.Menu_Mods_Description, SymbolRegular.WrenchScrewdriver20),
+                Type t when t == typeof(FastFlagsPage) => (Strings.Menu_Sidebar_FastFlagSettings, Strings.Menu_FastFlags_Description, SymbolRegular.Settings28),
+                Type t when t == typeof(FastFlagsDisabled) => (Strings.Menu_Sidebar_FastFlagSettings, Strings.Menu_FastFlagsDisabled_Description, SymbolRegular.Settings28),
+                Type t when t == typeof(GlobalSettingsPage) => (Strings.Menu_Sidebar_Global, Strings.Menu_GBSEditor_Description, SymbolRegular.GlobeLocation20),
+                Type t when t == typeof(EmotesPage) => (Strings.Menu_Emotes_Title, Strings.Menu_Emotes_Description, SymbolRegular.Emoji24),
+                Type t when t == typeof(AppearancePage) => (Strings.Menu_Appearance_Title, Strings.Menu_Appearance_Description, SymbolRegular.PaintBucket24),
+                Type t when t == typeof(ShortcutsPage) => (Strings.Common_Shortcuts, Strings.Menu_Shortcuts_Description, SymbolRegular.Keyboard20),
+                Type t when t == typeof(FastFlagEditorPage) => (Strings.Menu_FastFlagEditor_Title, Strings.Menu_FastFlagEditor_Description, SymbolRegular.Flag24),
+                Type t when t == typeof(FastFlagEditorWarningPage) => (Strings.Menu_FastFlagEditor_Title, Strings.Menu_FastFlagEditor_Description, SymbolRegular.Flag24),
+                _ => (App.ProjectName, String.Empty, SymbolRegular.Settings24)
+            };
+
+            PageTitle.Text = title;
+            PageDescription.Text = description;
+            PageDescription.Visibility = String.IsNullOrWhiteSpace(description) ? Visibility.Collapsed : Visibility.Visible;
+            PageIcon.Symbol = icon;
         }
 
         public void LoadState()
@@ -105,6 +146,43 @@ namespace Bloxstrap.UI.Elements.Settings
                 this.Top = _state.Top;
             }
         }
+
+        #region Custom Background
+        // Loads the picture chosen on the Appearance page. OnLoad copies the
+        // pixels so the file is not locked, and DecodePixelWidth bounds memory
+        // when someone picks a full-resolution photo or a huge GIF.
+        public void RefreshCustomBackground()
+        {
+            string path = App.Settings.Prop.CustomBackgroundImage;
+
+            if (String.IsNullOrWhiteSpace(path) || !File.Exists(path))
+            {
+                CustomBackgroundImage.Source = null;
+                CustomBackgroundImage.Visibility = Visibility.Collapsed;
+                return;
+            }
+
+            try
+            {
+                var bitmap = new BitmapImage();
+                bitmap.BeginInit();
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                bitmap.DecodePixelWidth = 1920;
+                bitmap.UriSource = new Uri(path, UriKind.Absolute);
+                bitmap.EndInit();
+                bitmap.Freeze();
+
+                CustomBackgroundImage.Source = bitmap;
+                CustomBackgroundImage.Visibility = Visibility.Visible;
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine("MainWindow::RefreshCustomBackground", ex.Message);
+                CustomBackgroundImage.Source = null;
+                CustomBackgroundImage.Visibility = Visibility.Collapsed;
+            }
+        }
+        #endregion
 
         private async void SafeNavigate(Type page)
         {
@@ -172,7 +250,10 @@ namespace Bloxstrap.UI.Elements.Settings
             var index = new List<SearchBarItem>();
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-            foreach (var item in RootNavigation.Items.OfType<NavigationItem>())
+            var navigationItems = RootNavigation.Items.OfType<NavigationItem>()
+                .Concat((RootNavigation.Footer ?? new System.Collections.ObjectModel.ObservableCollection<INavigationControl>()).OfType<NavigationItem>());
+
+            foreach (var item in navigationItems)
             {
                 Type? pageType = item.PageType;
 
@@ -311,7 +392,16 @@ namespace Bloxstrap.UI.Elements.Settings
             }
         }
 
-        // should move to viewmodels but uhhh im kinda lazy
+        private void VersionChipDismiss_Click(object sender, RoutedEventArgs e)
+        {
+            VersionChip.Visibility = Visibility.Collapsed;
+        }
+
+        private void FloatingAddButton_Click(object sender, RoutedEventArgs e)
+        {
+            Navigate(typeof(FastFlagEditorPage));
+        }
+
         private void AutoSuggestBoxTextChanged(object sender, TextChangedEventArgs e)
         {
             if (sender is not AutoSuggestBox autoSuggestBox)

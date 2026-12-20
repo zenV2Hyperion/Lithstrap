@@ -18,6 +18,8 @@ namespace Bloxstrap.UI.ViewModels.Settings
         private readonly Page _page;
 
         public ICommand PreviewBootstrapperCommand => new RelayCommand(PreviewBootstrapper);
+        public ICommand BrowseBackgroundImageCommand => new RelayCommand(BrowseBackgroundImage);
+        public ICommand ClearBackgroundImageCommand => new RelayCommand(ClearBackgroundImage);
         public ICommand BrowseCustomIconLocationCommand => new RelayCommand(BrowseCustomIconLocation);
         public ICommand BrowseCustomRobloxIconLocationCommand => new RelayCommand(BrowseCustomRobloxIconLocation);
 
@@ -59,6 +61,37 @@ namespace Bloxstrap.UI.ViewModels.Settings
             CustomIconLocation = dialog.FileName;
             OnPropertyChanged(nameof(CustomIconLocation));
         }
+
+        public bool HasCustomBackgroundImage => !String.IsNullOrWhiteSpace(App.Settings.Prop.CustomBackgroundImage);
+
+        public string CustomBackgroundImage
+        {
+            get => App.Settings.Prop.CustomBackgroundImage;
+            set
+            {
+                App.Settings.Prop.CustomBackgroundImage = value ?? "";
+                OnPropertyChanged(nameof(CustomBackgroundImage));
+                OnPropertyChanged(nameof(HasCustomBackgroundImage));
+
+                if (Window.GetWindow(_page) is MainWindow window)
+                    window.RefreshCustomBackground();
+            }
+        }
+
+        private void BrowseBackgroundImage()
+        {
+            var dialog = new OpenFileDialog
+            {
+                Filter = "Image Files|*.png;*.jpg;*.jpeg;*.bmp;*.gif"
+            };
+
+            if (dialog.ShowDialog() != true)
+                return;
+
+            CustomBackgroundImage = dialog.FileName;
+        }
+
+        private void ClearBackgroundImage() => CustomBackgroundImage = "";
 
         private void BrowseCustomRobloxIconLocation()
         {

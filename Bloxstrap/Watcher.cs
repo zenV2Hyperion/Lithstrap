@@ -17,6 +17,8 @@ namespace Bloxstrap
 
         public readonly DiscordRichPresence? RichPresence;
 
+        public readonly CrosshairOverlay? CrosshairOverlay;
+
         public Watcher()
         {
             const string LOG_IDENT = "Watcher";
@@ -76,6 +78,20 @@ namespace Bloxstrap
                 {
                     App.Logger.WriteLine(LOG_IDENT, "Running rpc");
                     RichPresence = new(ActivityWatcher);
+                }
+            }
+
+            if (App.Settings.Prop.Crosshair)
+            {
+                try
+                {
+                    CrosshairOverlay = new CrosshairOverlay(_watcherData.ProcessId);
+                    CrosshairOverlay.Start();
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, "Could not create crosshair overlay");
+                    App.Logger.WriteException(LOG_IDENT, ex);
                 }
             }
 
@@ -151,6 +167,7 @@ namespace Bloxstrap
 
             _notifyIcon?.Dispose();
             RichPresence?.Dispose();
+            CrosshairOverlay?.Dispose();
 
             App.State.Prop.WatcherRunning = false;
 

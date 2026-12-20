@@ -13,9 +13,31 @@
       d:DesignHeight="800" d:DesignWidth="800"
       Title="ModsPage"
       Scrollable="True">
-    <StackPanel Margin="0,0,14,14">
-        <TextBlock Text="{x:Static resources:Strings.Menu_Mods_Description}" FontSize="14" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+    <Page.Resources>
+        <Style x:Key="ModsCardTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
 
+        <Style x:Key="ModsCardDescriptionStyle" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,2,0,0" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+
+        <Style x:Key="ModsSectionHeadingStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Setter Property="Margin" Value="0,0,0,16" />
+        </Style>
+    </Page.Resources>
+
+    <StackPanel Margin="0,0,28,14">
+        <!--  Top cards: Help, Open Mods Folder, Compatibility Settings  -->
         <Grid Margin="0,16,0,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="*" />
@@ -25,138 +47,434 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            
-            <ui:CardAction Grid.Row="0" Grid.Column="0" x:Name="OpenModFolderCardAction" Margin="0,0,4,0" Icon="Folder24" Command="{Binding OpenModsFolderCommand}">
+
+            <ui:CardAction Grid.Row="0" Grid.Column="0" Margin="0,0,4,0" Icon="BookQuestionMark24" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/bloxstraplabs/bloxstrap/wiki/Adding-custom-mods">
                 <StackPanel>
-                    <TextBlock FontSize="14" Text="{x:Static resources:Strings.Menu_Mods_OpenModsFolder_Title}" TextWrapping="Wrap" />
-                    <TextBlock Margin="0,2,0,0" FontSize="12" Text="{x:Static resources:Strings.Menu_Mods_OpenModsFolder_Description}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
-                </StackPanel>
-            </ui:CardAction>
-            
-            <ui:CardAction Grid.Row="0" Grid.Column="1" Margin="4,0,0,0" Icon="BookQuestionMark24" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/bloxstraplabs/bloxstrap/wiki/Adding-custom-mods">
-                <StackPanel>
-                    <TextBlock FontSize="14" Text="{x:Static resources:Strings.Common_Help}" />
-                    <TextBlock Margin="0,2,0,0" FontSize="12" Text="{x:Static resources:Strings.Menu_Mods_Help_Description}" Padding="0,0,16,0"  Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
+                    <TextBlock Style="{StaticResource ModsCardTitleStyle}" Text="{x:Static resources:Strings.Common_Help}" />
+                    <TextBlock Style="{StaticResource ModsCardDescriptionStyle}" Text="{x:Static resources:Strings.Menu_Mods_Help_Description}" Padding="0,0,16,0" />
                 </StackPanel>
             </ui:CardAction>
 
-            <ui:CardAction Grid.Row="1" Grid.ColumnSpan="2" Margin="0,8,0,0" Icon="WindowWrench24" Command="{Binding OpenCompatSettingsCommand}">
+            <ui:CardAction Grid.Row="0" Grid.Column="1" x:Name="OpenModFolderCardAction" Margin="4,0,0,0" Icon="Folder24" Command="{Binding OpenModsFolderCommand}">
                 <StackPanel>
-                    <TextBlock FontSize="14" Text="{x:Static resources:Strings.Menu_Mods_Misc_CompatibilitySettings_Title}" TextWrapping="Wrap" />
+                    <TextBlock Style="{StaticResource ModsCardTitleStyle}" Text="{x:Static resources:Strings.Menu_Mods_OpenModsFolder_Title}" />
+                    <TextBlock Style="{StaticResource ModsCardDescriptionStyle}" Text="{x:Static resources:Strings.Menu_Mods_OpenModsFolder_Description}" />
+                </StackPanel>
+            </ui:CardAction>
+
+            <ui:CardAction Grid.Row="1" Grid.ColumnSpan="2" Margin="0,7,0,0" VerticalAlignment="Top" Icon="WindowWrench24" Command="{Binding OpenCompatSettingsCommand}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource ModsCardTitleStyle}" Text="{x:Static resources:Strings.Menu_Mods_Misc_CompatibilitySettings_Title}" />
                     <controls:MarkdownTextBlock Margin="0,2,0,0" FontSize="12" MarkdownText="{Binding Source={x:Static resources:Strings.Menu_Mods_Misc_CompatibilitySettings_Description}, Converter={StaticResource StringFormatConverter}, ConverterParameter='https://devblogs.microsoft.com/directx/demystifying-full-screen-optimizations/'}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" />
                 </StackPanel>
             </ui:CardAction>
         </Grid>
 
-        <TextBlock Text="{x:Static resources:Strings.Common_Presets}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
+        <TabControl Margin="0,16,0,0">
+            <TabItem Header="{x:Static resources:Strings.Menu_Mods_Tab_PresetMod}" FontWeight="Medium">
+                <StackPanel Margin="12,12,12,12">
+                    <TextBlock Style="{StaticResource ModsSectionHeadingStyle}" Text="{x:Static resources:Strings.Common_Presets}" />
 
-        <controls:OptionControl 
-            Header="{x:Static resources:Strings.Menu_Mods_Presets_MouseCursor_Title}" 
-            Description="{x:Static resources:Strings.Menu_Mods_Presets_MouseCursor_Description}">
-            <ComboBox Margin="5,0,0,0" Padding="10,5,10,5" Width="200" ItemsSource="{Binding CursorTypeTask.Selections, Mode=OneTime}" Text="{Binding CursorTypeTask.NewState, Mode=TwoWay}">
-                <ComboBox.ItemTemplate>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding Path=., Converter={StaticResource EnumNameConverter}}" />
-                    </DataTemplate>
-                </ComboBox.ItemTemplate>
-            </ComboBox>
-        </controls:OptionControl>
+                    <ui:CardAction Icon="DocumentTextToolbox20" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/lithstrap/lithstrap">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource ModsCardTitleStyle}" Text="{x:Static resources:Strings.Menu_Mods_FindMods_Title}" />
+                            <TextBlock Style="{StaticResource ModsCardDescriptionStyle}" Text="{x:Static resources:Strings.Menu_Mods_FindMods_Description}" Padding="0,0,16,0" />
+                        </StackPanel>
+                    </ui:CardAction>
 
-        <controls:OptionControl 
-            Header="{x:Static resources:Strings.Menu_Mods_Presets_OldAvatarEditor_Title}" 
-            Description="{x:Static resources:Strings.Menu_Mods_Presets_OldAvatarEditor_Description}">
-            <ui:ToggleSwitch IsChecked="{Binding OldAvatarBackgroundTask.NewState, Mode=TwoWay}" />
-        </controls:OptionControl>
+                    <ui:CardExpander Margin="0,8,0,0" IsExpanded="False">
+                        <ui:CardExpander.Header>
+                            <StackPanel>
+                                <TextBlock FontSize="14.4" Text="{x:Static resources:Strings.Menu_Mods_UIOverlays_Title}" />
+                                <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{x:Static resources:Strings.Menu_Mods_UIOverlays_Description}" />
+                            </StackPanel>
+                        </ui:CardExpander.Header>
+                        <StackPanel Margin="0,8,0,4">
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock FontSize="14" Text="{x:Static resources:Strings.Menu_Mods_Crosshair_Title}" />
+                                    <TextBlock Margin="0,2,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{x:Static resources:Strings.Menu_Mods_Crosshair_EnableDescription}" />
+                                </StackPanel>
+                                <ui:ToggleSwitch Grid.Column="1" VerticalAlignment="Center" Margin="12,0,0,0" IsChecked="{Binding CrosshairEnabled, Mode=TwoWay}" />
+                            </Grid>
 
-        <controls:OptionControl 
-            Header="{x:Static resources:Strings.Menu_Mods_Presets_OldCharacterSounds_Title}" 
-            Description="{x:Static resources:Strings.Menu_Mods_Presets_OldCharacterSounds_Description}">
-            <ui:ToggleSwitch IsChecked="{Binding OldCharacterSoundsTask.NewState, Mode=TwoWay}" />
-        </controls:OptionControl>
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="140" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock VerticalAlignment="Center" FontSize="13" Text="{x:Static resources:Strings.Menu_Mods_Crosshair_Shape}" />
+                                <Border Grid.Column="1" Width="34" Height="34" CornerRadius="8" Margin="10,0,0,0" Background="#FF101217" ClipToBounds="True">
+                                    <Image Source="{Binding CrosshairPreview}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                </Border>
+                                <ComboBox Grid.Column="2" Margin="10,0,0,0" Padding="10,5,10,5" SelectedIndex="{Binding CrosshairShape, Mode=TwoWay}">
+                                    <ComboBoxItem Content="{x:Static resources:Strings.Menu_Mods_Crosshair_ShapeCross}" />
+                                    <ComboBoxItem Content="{x:Static resources:Strings.Menu_Mods_Crosshair_ShapeDot}" />
+                                    <ComboBoxItem Content="{x:Static resources:Strings.Menu_Mods_Crosshair_ShapeCircle}" />
+                                </ComboBox>
+                            </Grid>
 
-        <controls:OptionControl
-            Header="{x:Static resources:Strings.Menu_Mods_Presets_EmojiType_Title}"
-            Description="{x:Static resources:Strings.Menu_Mods_Presets_EmojiType_Description}">
-            <ComboBox Margin="5,0,0,0" Padding="10,5,10,5" Width="220" ItemsSource="{Binding EmojiFontTask.Selections, Mode=OneTime}" Text="{Binding EmojiFontTask.NewState, Mode=TwoWay}">
-                <ComboBox.ItemTemplate>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding Path=., Converter={StaticResource EnumNameConverter}}" />
-                    </DataTemplate>
-                </ComboBox.ItemTemplate>
-            </ComboBox>
-        </controls:OptionControl>
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="200" />
+                                    <ColumnDefinition Width="48" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock VerticalAlignment="Center" FontSize="13" Text="{x:Static resources:Strings.Menu_Mods_Crosshair_Size}" />
+                                <Slider Grid.Column="1" Margin="10,0" Minimum="2" Maximum="60" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" Value="{Binding CrosshairSize, Mode=TwoWay}" />
+                                <TextBlock Grid.Column="2" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding CrosshairSize}" />
+                            </Grid>
 
-        <!-- Custom files. Every one of these writes into the mod overlay, so
-             the applied path is shown instead of a second dropdown. -->
-        <controls:OptionControl
-            Header="{x:Static resources:Strings.Menu_Mods_Presets_DeathSound_Title}"
-            Description="{x:Static resources:Strings.Menu_Mods_Presets_DeathSound_Description}">
-            <Grid Width="280">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
-                <TextBlock Grid.Row="0" Text="{Binding DeathSoundName, Mode=OneWay}" FontSize="11"
-                           TextTrimming="CharacterEllipsis" ToolTip="{Binding DeathSoundName, Mode=OneWay}"
-                           HorizontalAlignment="Right" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0">
-                    <ui:Button Icon="DocumentAdd16" Content="{x:Static resources:Strings.Menu_Mods_ChooseFile}"
-                               Command="{Binding ChooseDeathSoundCommand}" Visibility="{Binding ChooseDeathSoundVisibility, Mode=OneWay}" />
-                    <ui:Button Icon="Delete16" Appearance="Danger" Content="{x:Static resources:Strings.Menu_Mods_Remove}"
-                               Command="{Binding RemoveDeathSoundCommand}" Visibility="{Binding RemoveDeathSoundVisibility, Mode=OneWay}" />
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="200" />
+                                    <ColumnDefinition Width="48" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock VerticalAlignment="Center" FontSize="13" Text="{x:Static resources:Strings.Menu_Mods_Crosshair_Gap}" />
+                                <Slider Grid.Column="1" Margin="10,0" Minimum="0" Maximum="40" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" Value="{Binding CrosshairGap, Mode=TwoWay}" />
+                                <TextBlock Grid.Column="2" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding CrosshairGap}" />
+                            </Grid>
+
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="200" />
+                                    <ColumnDefinition Width="48" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock VerticalAlignment="Center" FontSize="13" Text="{x:Static resources:Strings.Menu_Mods_Crosshair_Thickness}" />
+                                <Slider Grid.Column="1" Margin="10,0" Minimum="1" Maximum="16" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" Value="{Binding CrosshairThickness, Mode=TwoWay}" />
+                                <TextBlock Grid.Column="2" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding CrosshairThickness}" />
+                            </Grid>
+
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="200" />
+                                    <ColumnDefinition Width="48" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock VerticalAlignment="Center" FontSize="13" Text="{x:Static resources:Strings.Menu_Mods_Crosshair_OutlineThickness}" />
+                                <Slider Grid.Column="1" Margin="10,0" Minimum="0" Maximum="6" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" Value="{Binding CrosshairOutlineThickness, Mode=TwoWay}" />
+                                <TextBlock Grid.Column="2" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding CrosshairOutlineThickness}" />
+                            </Grid>
+
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="200" />
+                                    <ColumnDefinition Width="48" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock VerticalAlignment="Center" FontSize="13" Text="{x:Static resources:Strings.Menu_Mods_Crosshair_Opacity}" />
+                                <Slider Grid.Column="1" Margin="10,0" Minimum="0" Maximum="1" SmallChange="0.05" LargeChange="0.1" TickFrequency="0.05" VerticalAlignment="Center" Value="{Binding CrosshairOpacity, Mode=TwoWay}" />
+                                <TextBlock Grid.Column="2" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding CrosshairOpacityText}" />
+                            </Grid>
+
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="180" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock VerticalAlignment="Center" FontSize="13" Text="{x:Static resources:Strings.Menu_Mods_Crosshair_Fill}" />
+                                <ui:TextBox Grid.Column="1" PlaceholderText="#00FF00" Text="{Binding CrosshairColor, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="180" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock VerticalAlignment="Center" FontSize="13" Text="{x:Static resources:Strings.Menu_Mods_Crosshair_Outline}" />
+                                <ui:TextBox Grid.Column="1" PlaceholderText="#000000" Text="{Binding CrosshairOutlineColor, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                        </StackPanel>
+                    </ui:CardExpander>
+
+                    <controls:OptionControl
+                        Header="{x:Static resources:Strings.Menu_Mods_Presets_OldAvatarEditor_Title}"
+                        Description="{x:Static resources:Strings.Menu_Mods_Presets_OldAvatarEditor_Description}">
+                        <ui:ToggleSwitch IsChecked="{Binding OldAvatarBackgroundTask.NewState, Mode=TwoWay}" />
+                    </controls:OptionControl>
+
+                    <controls:OptionControl
+                        Header="{x:Static resources:Strings.Menu_Mods_Presets_OldCharacterSounds_Title}"
+                        Description="{x:Static resources:Strings.Menu_Mods_Presets_OldCharacterSounds_Description}">
+                        <ui:ToggleSwitch IsChecked="{Binding OldCharacterSoundsTask.NewState, Mode=TwoWay}" />
+                    </controls:OptionControl>
+
+                    <controls:OptionControl
+                        Header="{x:Static resources:Strings.Menu_Mods_Presets_MouseCursor_Title}"
+                        Description="{x:Static resources:Strings.Menu_Mods_Presets_MouseCursor_Description}">
+                        <ComboBox Margin="5,0,0,0" Padding="10,5,10,5" Width="200" ItemsSource="{Binding CursorTypeTask.Selections, Mode=OneTime}" Text="{Binding CursorTypeTask.NewState, Mode=TwoWay}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Path=., Converter={StaticResource EnumNameConverter}}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </controls:OptionControl>
+
+                    <controls:OptionControl
+                        Header="{x:Static resources:Strings.Menu_Mods_Presets_EmojiType_Title}"
+                        Description="{x:Static resources:Strings.Menu_Mods_Presets_EmojiType_Description}">
+                        <ComboBox Margin="5,0,0,0" Padding="10,5,10,5" Width="220" ItemsSource="{Binding EmojiFontTask.Selections, Mode=OneTime}" Text="{Binding EmojiFontTask.NewState, Mode=TwoWay}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Path=., Converter={StaticResource EnumNameConverter}}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </controls:OptionControl>
+
+                    <TextBlock Style="{StaticResource ModsSectionHeadingStyle}" Margin="0,16,0,12" Text="{x:Static resources:Strings.Menu_Mods_Skybox_Title}" />
+
+                    <controls:OptionControl
+                        Header="{x:Static resources:Strings.Menu_Mods_Skybox_Preset}"
+                        Description="{x:Static resources:Strings.Menu_Mods_Skybox_PresetDescription}">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="64" Height="64" CornerRadius="8" Background="#FF101217" ClipToBounds="True" Margin="0,0,12,0">
+                                <Image Source="{Binding SkyboxPreview, Mode=OneWay}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
+                            </Border>
+                            <ComboBox Width="200" Padding="10,5,10,5" VerticalAlignment="Center"
+                                      ItemsSource="{Binding SkyboxPresets, Mode=OneTime}" DisplayMemberPath="Name"
+                                      SelectedValuePath="Id" SelectedValue="{Binding SkyboxPreset, Mode=TwoWay}" />
+                        </StackPanel>
+                    </controls:OptionControl>
+
+                    <controls:OptionControl
+                        Header="{x:Static resources:Strings.Menu_Mods_Skybox_CustomImage}"
+                        Description="{x:Static resources:Strings.Menu_Mods_Skybox_CustomImageDescription}"
+                        Visibility="{Binding SkyboxImageVisibility, Mode=OneWay}">
+                        <Grid Width="280">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="{Binding CustomSkyboxImageName, Mode=OneWay}" FontSize="11"
+                                       TextTrimming="CharacterEllipsis" ToolTip="{Binding CustomSkyboxImageName, Mode=OneWay}"
+                                       HorizontalAlignment="Right" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0">
+                                <ui:Button Icon="DocumentAdd16" Content="{x:Static resources:Strings.Menu_Mods_Skybox_ChooseImage}"
+                                           Command="{Binding ChooseSkyboxImageCommand}" Visibility="{Binding ChooseSkyboxImageVisibility, Mode=OneWay}" />
+                                <ui:Button Icon="Delete16" Appearance="Danger" Content="{x:Static resources:Strings.Menu_Mods_Skybox_RemoveImage}"
+                                           Command="{Binding RemoveSkyboxImageCommand}" Visibility="{Binding RemoveSkyboxImageVisibility, Mode=OneWay}" />
+                            </StackPanel>
+                        </Grid>
+                    </controls:OptionControl>
+
+                    <!-- Custom files. Every one of these writes into the mod overlay, so
+                         the applied path is shown instead of a second dropdown. -->
+                    <controls:OptionControl
+                        Header="{x:Static resources:Strings.Menu_Mods_Presets_DeathSound_Title}"
+                        Description="{x:Static resources:Strings.Menu_Mods_Presets_DeathSound_Description}">
+                        <Grid Width="280">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="{Binding DeathSoundName, Mode=OneWay}" FontSize="11"
+                                       TextTrimming="CharacterEllipsis" ToolTip="{Binding DeathSoundName, Mode=OneWay}"
+                                       HorizontalAlignment="Right" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0">
+                                <ui:Button Icon="DocumentAdd16" Content="{x:Static resources:Strings.Menu_Mods_ChooseFile}"
+                                           Command="{Binding ChooseDeathSoundCommand}" Visibility="{Binding ChooseDeathSoundVisibility, Mode=OneWay}" />
+                                <ui:Button Icon="Delete16" Appearance="Danger" Content="{x:Static resources:Strings.Menu_Mods_Remove}"
+                                           Command="{Binding RemoveDeathSoundCommand}" Visibility="{Binding RemoveDeathSoundVisibility, Mode=OneWay}" />
+                            </StackPanel>
+                        </Grid>
+                    </controls:OptionControl>
+
+                    <controls:OptionControl
+                        Header="{x:Static resources:Strings.Menu_Mods_Presets_CustomCursor_Title}"
+                        Description="{x:Static resources:Strings.Menu_Mods_Presets_CustomCursor_Description}">
+                        <Grid Width="280">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="{Binding CustomCursorName, Mode=OneWay}" FontSize="11"
+                                       TextTrimming="CharacterEllipsis" ToolTip="{Binding CustomCursorName, Mode=OneWay}"
+                                       HorizontalAlignment="Right" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0">
+                                <ui:Button Icon="DocumentAdd16" Content="{x:Static resources:Strings.Menu_Mods_ChooseFile}"
+                                           Command="{Binding ChooseCustomCursorCommand}" Visibility="{Binding ChooseCustomCursorVisibility, Mode=OneWay}" />
+                                <ui:Button Icon="Delete16" Appearance="Danger" Content="{x:Static resources:Strings.Menu_Mods_Remove}"
+                                           Command="{Binding RemoveCustomCursorCommand}" Visibility="{Binding RemoveCustomCursorVisibility, Mode=OneWay}" />
+                            </StackPanel>
+                        </Grid>
+                    </controls:OptionControl>
+
+                    <controls:OptionControl
+                        Header="{x:Static resources:Strings.Menu_Mods_Presets_ShiftLockIcon_Title}"
+                        Description="{x:Static resources:Strings.Menu_Mods_Presets_ShiftLockIcon_Description}">
+                        <Grid Width="280">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="{Binding ShiftLockIconName, Mode=OneWay}" FontSize="11"
+                                       TextTrimming="CharacterEllipsis" ToolTip="{Binding ShiftLockIconName, Mode=OneWay}"
+                                       HorizontalAlignment="Right" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0">
+                                <ui:Button Icon="DocumentAdd16" Content="{x:Static resources:Strings.Menu_Mods_ChooseFile}"
+                                           Command="{Binding ChooseShiftLockIconCommand}" Visibility="{Binding ChooseShiftLockIconVisibility, Mode=OneWay}" />
+                                <ui:Button Icon="Delete16" Appearance="Danger" Content="{x:Static resources:Strings.Menu_Mods_Remove}"
+                                           Command="{Binding RemoveShiftLockIconCommand}" Visibility="{Binding RemoveShiftLockIconVisibility, Mode=OneWay}" />
+                            </StackPanel>
+                        </Grid>
+                    </controls:OptionControl>
+
+                    <TextBlock Style="{StaticResource ModsSectionHeadingStyle}" Margin="0,16,0,12" Text="{x:Static resources:Strings.Common_Miscellaneous}" />
+
+                    <controls:OptionControl
+                        Header="{x:Static resources:Strings.Menu_Mods_Misc_CustomFont_Title}"
+                        Description="{x:Static resources:Strings.Menu_Mods_Misc_CustomFont_Description}">
+                        <StackPanel>
+                            <ui:Button Icon="DocumentAdd16" Content="{x:Static resources:Strings.Menu_Mods_Misc_CustomFont_Choose}" Command="{Binding ManageCustomFontCommand}" Visibility="{Binding ChooseCustomFontVisibility, Mode=OneWay}" />
+                            <ui:Button Icon="Delete16" Content="{x:Static resources:Strings.Menu_Mods_Misc_CustomFont_Remove}" Appearance="Danger" Command="{Binding ManageCustomFontCommand}" Visibility="{Binding DeleteCustomFontVisibility, Mode=OneWay}" />
+                        </StackPanel>
+                    </controls:OptionControl>
                 </StackPanel>
-            </Grid>
-        </controls:OptionControl>
+            </TabItem>
 
-        <controls:OptionControl
-            Header="{x:Static resources:Strings.Menu_Mods_Presets_CustomCursor_Title}"
-            Description="{x:Static resources:Strings.Menu_Mods_Presets_CustomCursor_Description}">
-            <Grid Width="280">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
-                <TextBlock Grid.Row="0" Text="{Binding CustomCursorName, Mode=OneWay}" FontSize="11"
-                           TextTrimming="CharacterEllipsis" ToolTip="{Binding CustomCursorName, Mode=OneWay}"
-                           HorizontalAlignment="Right" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0">
-                    <ui:Button Icon="DocumentAdd16" Content="{x:Static resources:Strings.Menu_Mods_ChooseFile}"
-                               Command="{Binding ChooseCustomCursorCommand}" Visibility="{Binding ChooseCustomCursorVisibility, Mode=OneWay}" />
-                    <ui:Button Icon="Delete16" Appearance="Danger" Content="{x:Static resources:Strings.Menu_Mods_Remove}"
-                               Command="{Binding RemoveCustomCursorCommand}" Visibility="{Binding RemoveCustomCursorVisibility, Mode=OneWay}" />
+            <TabItem Header="{x:Static resources:Strings.Menu_Mods_Tab_ModGenerator}" FontWeight="Medium">
+                <StackPanel Margin="12,12,12,12" MinHeight="360">
+                    <TextBlock FontSize="14" FontWeight="Medium" Text="{x:Static resources:Strings.Menu_Mods_ModGenerator_Title}" />
+                    <TextBlock Margin="0,2,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{x:Static resources:Strings.Menu_Mods_ModGenerator_Description}" />
+
+                    <Border Margin="0,10,0,0" CornerRadius="10" Padding="16" BorderThickness="1"
+                            BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                            Background="#FF0E1015" ClipToBounds="True">
+                        <Image x:Name="SpritePreviewImage" Height="220" Stretch="Uniform"
+                               RenderOptions.BitmapScalingMode="HighQuality" />
+                    </Border>
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="220" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center" FontSize="13" Text="{x:Static resources:Strings.Menu_Mods_ModGenerator_Preset}" />
+                        <ComboBox x:Name="SpritePresetBox" Grid.Column="1" Padding="10,5,10,5" DisplayMemberPath="Name"
+                                  SelectionChanged="SpriteControl_Changed" />
+                    </Grid>
+
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="52" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center" FontSize="13" Text="{x:Static resources:Strings.Menu_Mods_ModGenerator_CellSize}" />
+                        <Slider x:Name="SpriteCellSize" Grid.Column="1" Margin="10,0" Minimum="8" Maximum="256" Value="64"
+                                TickFrequency="8" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="SpriteSlider_Changed" />
+                        <TextBlock x:Name="SpriteCellSizeText" Grid.Column="2" VerticalAlignment="Center" TextAlignment="Right" Text="64" />
+                    </Grid>
+
+                    <Grid Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="52" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center" FontSize="13" Text="{x:Static resources:Strings.Menu_Mods_ModGenerator_Columns}" />
+                        <Slider x:Name="SpriteColumns" Grid.Column="1" Margin="10,0" Minimum="1" Maximum="12" Value="4"
+                                TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="SpriteSlider_Changed" />
+                        <TextBlock x:Name="SpriteColumnsText" Grid.Column="2" VerticalAlignment="Center" TextAlignment="Right" Text="4" />
+                    </Grid>
+
+                    <Grid Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="52" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center" FontSize="13" Text="{x:Static resources:Strings.Menu_Mods_ModGenerator_Rows}" />
+                        <Slider x:Name="SpriteRows" Grid.Column="1" Margin="10,0" Minimum="1" Maximum="12" Value="4"
+                                TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="SpriteSlider_Changed" />
+                        <TextBlock x:Name="SpriteRowsText" Grid.Column="2" VerticalAlignment="Center" TextAlignment="Right" Text="4" />
+                    </Grid>
+
+                    <Grid Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="52" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center" FontSize="13" Text="{x:Static resources:Strings.Menu_Mods_ModGenerator_Padding}" />
+                        <Slider x:Name="SpritePadding" Grid.Column="1" Margin="10,0" Minimum="0" Maximum="64" Value="4"
+                                TickFrequency="2" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="SpriteSlider_Changed" />
+                        <TextBlock x:Name="SpritePaddingText" Grid.Column="2" VerticalAlignment="Center" TextAlignment="Right" Text="4" />
+                    </Grid>
+
+                    <Grid Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="52" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center" FontSize="13" Text="{x:Static resources:Strings.Menu_Mods_ModGenerator_Scale}" />
+                        <Slider x:Name="SpriteScale" Grid.Column="1" Margin="10,0" Minimum="20" Maximum="100" Value="82"
+                                TickFrequency="2" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="SpriteSlider_Changed" />
+                        <TextBlock x:Name="SpriteScaleText" Grid.Column="2" VerticalAlignment="Center" TextAlignment="Right" Text="82%" />
+                    </Grid>
+
+                    <Grid Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="52" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center" FontSize="13" Text="{x:Static resources:Strings.Menu_Mods_ModGenerator_OutlineThickness}" />
+                        <Slider x:Name="SpriteOutlineThickness" Grid.Column="1" Margin="10,0" Minimum="0" Maximum="12" Value="0"
+                                TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="SpriteSlider_Changed" />
+                        <TextBlock x:Name="SpriteOutlineThicknessText" Grid.Column="2" VerticalAlignment="Center" TextAlignment="Right" Text="0" />
+                    </Grid>
+
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="180" />
+                            <ColumnDefinition Width="180" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center" FontSize="13" Text="{x:Static resources:Strings.Menu_Mods_ModGenerator_Fill}" />
+                        <ui:TextBox x:Name="SpriteFillBox" Grid.Column="1" Margin="10,0,0,0" PlaceholderText="#FFFFFF" Text="#FFFFFF" TextChanged="SpriteText_Changed" />
+                        <ui:TextBox x:Name="SpriteAccentBox" Grid.Column="2" Margin="10,0,0,0" PlaceholderText="#00A2FF" Text="#00A2FF" TextChanged="SpriteText_Changed" />
+                    </Grid>
+
+                    <Grid Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="180" />
+                            <ColumnDefinition Width="180" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center" FontSize="13" Text="{x:Static resources:Strings.Menu_Mods_ModGenerator_Outline}" />
+                        <ui:TextBox x:Name="SpriteOutlineBox" Grid.Column="1" Margin="10,0,0,0" PlaceholderText="#000000" Text="#000000" TextChanged="SpriteText_Changed" />
+                        <ui:TextBox x:Name="SpriteBackgroundBox" Grid.Column="2" Margin="10,0,0,0" PlaceholderText="#101218" Text="#101218" TextChanged="SpriteText_Changed" />
+                    </Grid>
+
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center" FontSize="13" Text="{x:Static resources:Strings.Menu_Mods_ModGenerator_Transparent}" />
+                        <ui:ToggleSwitch x:Name="SpriteTransparentToggle" Grid.Column="1" IsChecked="True"
+                                         Checked="SpriteToggle_Changed" Unchecked="SpriteToggle_Changed" />
+                    </Grid>
+
+                    <StackPanel Margin="0,14,0,0" Orientation="Horizontal">
+                        <ui:Button Content="{x:Static resources:Strings.Menu_Mods_ModGenerator_Export}" Icon="ArrowDownload24"
+                                   Appearance="Primary" Click="SpriteExport_Click" />
+                        <TextBlock x:Name="SpriteStatusText" Margin="12,0,0,0" VerticalAlignment="Center" FontSize="12"
+                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                    </StackPanel>
                 </StackPanel>
-            </Grid>
-        </controls:OptionControl>
-
-        <controls:OptionControl
-            Header="{x:Static resources:Strings.Menu_Mods_Presets_ShiftLockIcon_Title}"
-            Description="{x:Static resources:Strings.Menu_Mods_Presets_ShiftLockIcon_Description}">
-            <Grid Width="280">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
-                <TextBlock Grid.Row="0" Text="{Binding ShiftLockIconName, Mode=OneWay}" FontSize="11"
-                           TextTrimming="CharacterEllipsis" ToolTip="{Binding ShiftLockIconName, Mode=OneWay}"
-                           HorizontalAlignment="Right" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0">
-                    <ui:Button Icon="DocumentAdd16" Content="{x:Static resources:Strings.Menu_Mods_ChooseFile}"
-                               Command="{Binding ChooseShiftLockIconCommand}" Visibility="{Binding ChooseShiftLockIconVisibility, Mode=OneWay}" />
-                    <ui:Button Icon="Delete16" Appearance="Danger" Content="{x:Static resources:Strings.Menu_Mods_Remove}"
-                               Command="{Binding RemoveShiftLockIconCommand}" Visibility="{Binding RemoveShiftLockIconVisibility, Mode=OneWay}" />
-                </StackPanel>
-            </Grid>
-        </controls:OptionControl>
-
-        <TextBlock Text="{x:Static resources:Strings.Common_Miscellaneous}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
-
-        <controls:OptionControl 
-            Header="{x:Static resources:Strings.Menu_Mods_Misc_CustomFont_Title}" 
-            Description="{x:Static resources:Strings.Menu_Mods_Misc_CustomFont_Description}">
-            <StackPanel>
-                <ui:Button Icon="DocumentAdd16" Content="{x:Static resources:Strings.Menu_Mods_Misc_CustomFont_Choose}" Command="{Binding ManageCustomFontCommand}" Visibility="{Binding ChooseCustomFontVisibility, Mode=OneWay}" />
-                <ui:Button Icon="Delete16" Content="{x:Static resources:Strings.Menu_Mods_Misc_CustomFont_Remove}" Appearance="Danger" Command="{Binding ManageCustomFontCommand}" Visibility="{Binding DeleteCustomFontVisibility, Mode=OneWay}" />
-            </StackPanel>
-        </controls:OptionControl>
+            </TabItem>
+        </TabControl>
     </StackPanel>
 </ui:UiPage>

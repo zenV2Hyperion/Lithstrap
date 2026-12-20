@@ -13,6 +13,7 @@
 
 using Bloxstrap.AppData;
 using Bloxstrap.Distribution;
+using Bloxstrap.Integrations;
 using Bloxstrap.Models.APIs;
 using Bloxstrap.Models.APIs.RoValra;
 using Bloxstrap.RobloxInterfaces;
@@ -1516,6 +1517,8 @@ namespace Bloxstrap
             }
 
             // we apply it here since RobloxDomain could be changed by the user
+            RobloxAppTheming.Apply(_latestVersionDirectory);
+
             App.Logger.WriteLine(LOG_IDENT, "Writing AppSettings.xml...");
             if (!File.Exists(Paths.Modifications + "\\AppSettings.xml"))
             {

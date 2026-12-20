@@ -11,36 +11,83 @@
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance dmodels:MainWindowViewModel, IsDesignTimeCreatable=True}"
              Title="{x:Static resources:Strings.Menu_Title}"
-             MinWidth="1000"
+             Width="1071"
+             Height="690"
+             MinWidth="1071"
+             MinHeight="690"
              WindowStyle="None"
-             AllowsTransparency="True"
-             Background="{ui:ThemeResource ApplicationBackgroundBrush}"
+             AllowsTransparency="False"
+             Background="Transparent"
              ExtendsContentIntoTitleBar="True"
-             WindowBackdropType="Mica"
-             Width="1000"
-             Height="580"
+             WindowBackdropType="Acrylic"
              WindowStartupLocation="CenterScreen"
+             UseLayoutRounding="True"
+             SnapsToDevicePixels="True"
              Closing="WpfUiWindow_Closing"
              Closed="WpfUiWindow_Closed">
-    <Grid Background="{DynamicResource MainWindowBackgroundBrush}">
+    <base:WpfUiWindow.Resources>
+        <Style x:Key="ChipCloseButtonStyle" TargetType="{x:Type Button}">
+            <Setter Property="Width" Value="20" />
+            <Setter Property="Height" Value="20" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="Bg" Background="{TemplateBinding Background}" CornerRadius="3">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+                                <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </base:WpfUiWindow.Resources>
+
+    <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="3" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- Brand rule. Three pixels of the mark's red across the top of the
-             window, fading out at both ends so it reads as trim and not a bar. -->
-        <Border Grid.Row="0">
-            <Border.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                    <GradientStop Color="#00F9042C" Offset="0" />
-                    <GradientStop Color="#FFF9042C" Offset="0.5" />
-                    <GradientStop Color="#00F9042C" Offset="1" />
-                </LinearGradientBrush>
-            </Border.Background>
-        </Border>
+        <!-- Translucent gradient backdrop. The window is transparent, so the
+             desktop shows through the gradient the same way Voidstrap's shell
+             composites over the wallpaper. -->
+        <Grid x:Name="BackgroundLayer"
+              Grid.RowSpan="3"
+              Panel.ZIndex="-10"
+              ClipToBounds="True">
+            <Border x:Name="GradientLayer">
+                <Border.Background>
+                    <LinearGradientBrush x:Name="MainBackgroundBrush"
+                                         StartPoint="0,0"
+                                         EndPoint="1,1">
+                        <GradientStop Offset="0.0" Color="{DynamicResource WindowBackgroundColorPrimary}" />
+                        <GradientStop Offset="0.35" Color="{DynamicResource WindowBackgroundColorSecondary}" />
+                        <GradientStop Offset="0.75" Color="{DynamicResource WindowBackgroundColorThird}" />
+                        <GradientStop Offset="1.0" Color="{DynamicResource WindowBackgroundColorPrimary}" />
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+            <Image x:Name="CustomBackgroundImage"
+                   Stretch="UniformToFill"
+                   Opacity="0.4"
+                   IsHitTestVisible="False"
+                   Visibility="Collapsed"
+                   RenderOptions.BitmapScalingMode="HighQuality" />
+        </Grid>
 
         <ui:Snackbar
             x:Name="AlreadyRunningSnackbar"
@@ -54,8 +101,17 @@
             Message="{x:Static resources:Strings.Menu_SettingsSaved_Message}"
             Appearance="Success" Icon="CheckmarkCircle32" Timeout="3000" Margin="200,0,200,20" Grid.RowSpan="10" Panel.ZIndex="9" />
 
-        <ui:TitleBar Padding="8" x:Name="RootTitleBar" Grid.Row="1" ForceShutdown="False" MinimizeToTray="False" UseSnapLayout="True" Title="{x:Static resources:Strings.Menu_Title}" Icon="pack://application:,,,/Lithstrap.ico" />
-        <Grid x:Name="RootGrid" Grid.Row="2" Margin="12,12,0,0" Visibility="Visible">
+        <ui:TitleBar x:Name="RootTitleBar"
+                     Grid.Row="0"
+                     Padding="8"
+                     ForceShutdown="False"
+                     MinimizeToTray="False"
+                     UseSnapLayout="True"
+                     Title="{x:Static resources:Strings.Menu_Title}"
+                     Icon="pack://application:,,,/Lithstrap.ico"
+                     Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+
+        <Grid x:Name="RootGrid" Grid.Row="1" Margin="8,12,0,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
@@ -64,72 +120,228 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <!--gotta fix that overflow-->
-            <ui:AutoSuggestBox Grid.Row="0" Grid.Column="0" PlaceholderText="Search" Margin="0,0,12,8" TextChanged="AutoSuggestBoxTextChanged" SuggestionChosen="AutoSuggestBoxSuggestionChosen" KeyDown="AutoSuggestBoxKeyDown" Width="250"/>
-            <ui:NavigationFluent x:Name="RootNavigation" Grid.Row="1" Grid.Column="0" Margin="0,0,12,0" Frame="{Binding ElementName=RootFrame}" SelectedPageIndex="0">
-                <ui:NavigationFluent.Items>
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Roblox_Title}" PageType="{x:Type pages:RobloxPage}" Icon="Play24" Tag="roblox" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Integrations_Title}" PageType="{x:Type pages:IntegrationsPage}" Icon="Add28" Tag="integrations" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Behaviour_Title}" PageType="{x:Type pages:BehaviourPage}" Icon="PlaySettings20" Tag="bootstrapper" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Common_Deployment}" PageType="{x:Type pages:ChannelPage}" Icon="CloudArchive20" Tag="channel" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Mods_Title}" PageType="{x:Type pages:ModsPage}" Icon="WrenchScrewdriver20" Tag="mods" />
-                    <ui:NavigationItem x:Name="fastflags" Content="{x:Static resources:Strings.Menu_FastFlags_Title}" PageType="{x:Type pages:FastFlagsPage}" Icon="Flag24" Tag="fastflags" />
-                    <ui:NavigationItem x:Name="gbs" Content="{x:Static resources:Strings.Common_GlobalSettings}" PageType="{x:Type pages:GlobalSettingsPage}" Icon="Settings20" Tag="gbseditor"/>
-        <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Emotes_Title}" PageType="{x:Type pages:EmotesPage}" Icon="Emoji24" Tag="emotes" />
-        <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Appearance_Title}" PageType="{x:Type pages:AppearancePage}" Icon="PaintBrush24" Tag="appearance" />
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Common_Shortcuts}" PageType="{x:Type pages:ShortcutsPage}" Icon="Apps28" Tag="shortcuts" />
 
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_FastFlagEditor_Title}" PageType="{x:Type pages:FastFlagEditorPage}" Tag="fastflageditor" Visibility="Collapsed" />
+            <ui:NavigationFluent x:Name="RootNavigation"
+                                 Grid.Row="1"
+                                 Grid.Column="0"
+                                 Margin="0,0,19,0"
+                                 Frame="{Binding ElementName=RootFrame}"
+                                 SelectedPageIndex="0">
+                <ui:NavigationFluent.Items>
+                    <ui:NavigationItem Content="Core" IsEnabled="False" Opacity="0.6" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Roblox_Title}" Tag="Play20" PageType="{x:Type pages:RobloxPage}">
+                        <ui:NavigationItem.Image>
+                            <BitmapImage UriSource="pack://application:,,,/Resources/RobloxLogo.png" />
+                        </ui:NavigationItem.Image>
+                    </ui:NavigationItem>
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Integrations_Title}" Icon="Add16" Tag="Add16" PageType="{x:Type pages:IntegrationsPage}" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Common_Deployment}" Icon="PlaySettings20" Tag="Play20" PageType="{x:Type pages:BehaviourPage}" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Appearance_Title}" Icon="PaintBucket24" Tag="PaintBucket20" PageType="{x:Type pages:AppearancePage}" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Sidebar_Browser}" Icon="Server20" Tag="ServerPlay20" PageType="{x:Type pages:ChannelPage}" />
+                    <ui:NavigationSeparator />
+                    <ui:NavigationItem Content="Configuration" IsEnabled="False" Opacity="0.6" />
+                    <ui:NavigationItem x:Name="fastflags" Content="{x:Static resources:Strings.Menu_Sidebar_FastFlagSettings}" Icon="Settings28" Tag="SettingsChat24" PageType="{x:Type pages:FastFlagsPage}" />
+                    <ui:NavigationItem x:Name="FastFlagEditorNavItem" Content="{x:Static resources:Strings.Menu_FastFlagEditor_Title}" Icon="Flag28" Tag="Flag20" PageType="{x:Type pages:FastFlagEditorPage}" Visibility="Collapsed" />
+                    <ui:NavigationItem x:Name="gbs" Content="{x:Static resources:Strings.Menu_Sidebar_Global}" Icon="GlobeLocation20" Tag="Globe20" PageType="{x:Type pages:GlobalSettingsPage}" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Mods_Title}" Icon="WrenchScrewdriver20" Tag="Wrench24" PageType="{x:Type pages:ModsPage}" />
+                    <ui:NavigationSeparator />
                 </ui:NavigationFluent.Items>
+
                 <ui:NavigationFluent.Footer>
-                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_About_Title}" Icon="Info24" Margin="0,0,0,12" Command="{Binding OpenAboutCommand, Mode=OneTime}" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_Emotes_Title}" Icon="Emoji24" Tag="Emoji24" PageType="{x:Type pages:EmotesPage}" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Common_Shortcuts}" Icon="Keyboard20" Tag="Keyboard20" PageType="{x:Type pages:ShortcutsPage}" />
+                    <ui:NavigationItem Content="{x:Static resources:Strings.Menu_About_Title}" Icon="Info24" Tag="Info24" Command="{Binding OpenAboutCommand, Mode=OneTime}" />
                 </ui:NavigationFluent.Footer>
             </ui:NavigationFluent>
 
+            <!-- Content column: transparent header, alert bar, page frame. -->
             <Grid Grid.Row="0" Grid.RowSpan="2" Grid.Column="1">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
-                <ui:InfoBar x:Name="AlertBar" Grid.Row="0" Margin="0,0,12,0" Padding="8" Visibility="Collapsed" IsOpen="True" Message="" Severity="Warning" IsClosable="False" />
-                <ui:Breadcrumb Grid.Row="1" Margin="0,0,0,5" Navigation="{Binding ElementName=RootNavigation}" />
-                <Frame x:Name="RootFrame" Grid.Row="2" />
+
+                <Grid Grid.Row="0" Margin="0,0,28,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Orientation="Horizontal">
+                            <ui:SymbolIcon x:Name="PageIcon"
+                                           Symbol="Play24"
+                                           FontSize="23"
+                                           VerticalAlignment="Center"
+                                           Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                            <TextBlock x:Name="PageTitle"
+                                       Margin="6,0,0,0"
+                                       FontSize="26"
+                                       FontWeight="Medium"
+                                       VerticalAlignment="Center"
+                                       Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                       Text="Roblox" />
+                        </StackPanel>
+                        <TextBlock x:Name="PageDescription"
+                                   Grid.Row="1"
+                                   Margin="0,4,0,0"
+                                   FontSize="14"
+                                   TextWrapping="Wrap"
+                                   MaxWidth="620"
+                                   HorizontalAlignment="Left"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </Grid>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                        <ui:AutoSuggestBox x:Name="SearchBox"
+                                           Width="100"
+                                           Height="34"
+                                           FontSize="12"
+                                           VerticalAlignment="Top"
+                                           PlaceholderText="{x:Static resources:Strings.Menu_FastFlagEditor_Search}"
+                                           Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                           Icon="Search20"
+                                           IconPlacement="Left"
+                                           TextChanged="AutoSuggestBoxTextChanged"
+                                           SuggestionChosen="AutoSuggestBoxSuggestionChosen"
+                                           KeyDown="AutoSuggestBoxKeyDown" />
+
+                        <Border x:Name="VersionChip"
+                                Height="34"
+                                Margin="5,0,0,0"
+                                Padding="10,0,4,0"
+                                VerticalAlignment="Top"
+                                CornerRadius="4"
+                                Background="{DynamicResource VersionChipBackgroundBrush}"
+                                BorderBrush="{DynamicResource VersionChipBorderBrush}"
+                                BorderThickness="1">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <ui:SymbolIcon Symbol="Info24"
+                                               Filled="True"
+                                               FontSize="16"
+                                               VerticalAlignment="Center"
+                                               Foreground="{DynamicResource InfoIconBrush}" />
+                                <TextBlock x:Name="VersionText"
+                                           Margin="7,0,0,0"
+                                           Text="v1.0.5"
+                                           FontSize="12"
+                                           FontWeight="Medium"
+                                           VerticalAlignment="Center"
+                                           Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                                <Button x:Name="VersionChipCloseButton"
+                                        Margin="8,0,0,0"
+                                        Click="VersionChipDismiss_Click"
+                                        Style="{StaticResource ChipCloseButtonStyle}"
+                                        ToolTip="{x:Static resources:Strings.Common_Close}">
+                                    <TextBlock Text="&#xE711;"
+                                               FontFamily="Segoe MDL2 Assets"
+                                               FontSize="9" />
+                                </Button>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <ui:InfoBar x:Name="AlertBar"
+                            Grid.Row="1"
+                            Margin="0,8,28,12"
+                            Padding="8"
+                            Visibility="Collapsed"
+                            IsOpen="True"
+                            Message=""
+                            Severity="Warning"
+                            IsClosable="False" />
+
+                <Frame x:Name="RootFrame" Grid.Row="2" NavigationUIVisibility="Hidden" />
+
+                <!-- Floating quick action: opens the FastFlag Editor. -->
+                <ui:Button x:Name="FloatingAddButton"
+                           Grid.Row="2"
+                           Width="34"
+                           Height="34"
+                           Padding="0"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Bottom"
+                           Margin="0,0,16,8"
+                           Panel.ZIndex="5"
+                           Appearance="Secondary"
+                           Icon="Add16"
+                           Background="{DynamicResource FloatingButtonBackgroundBrush}"
+                           Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                           IconForeground="{DynamicResource TextFillColorPrimaryBrush}"
+                           BorderBrush="{DynamicResource FloatingButtonBorderBrush}"
+                           BorderThickness="1"
+                           ToolTip="{x:Static resources:Strings.Menu_FastFlagEditor_Title}"
+                           Click="FloatingAddButton_Click" />
             </Grid>
         </Grid>
 
-        <StatusBar x:Name="RootStatusBar" Grid.Row="3" Padding="14,10" BorderThickness="0,1,0,0">
-            <StatusBar.Background>
-                <SolidColorBrush Color="{ui:ThemeResource ApplicationBackgroundColor}" Opacity="0" />
-            </StatusBar.Background>
-            <StatusBar.ItemsPanel>
-                <ItemsPanelTemplate>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                    </Grid>
-                </ItemsPanelTemplate>
-            </StatusBar.ItemsPanel>
-            <StatusBarItem Grid.Column="0">
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <ui:ToggleSwitch IsChecked="{Binding TestModeEnabled, Mode=TwoWay}" />
-                    <TextBlock Padding="12,0,0,0" Text="{x:Static resources:Strings.Menu_TestMode}" VerticalAlignment="Center" FontSize="14" />
-                </StackPanel>
-            </StatusBarItem>
-            <StatusBarItem Grid.Column="2" Padding="0,0,4,0">
-                <ui:Button Content="{x:Static resources:Strings.Menu_SaveAndLaunch}" Appearance="Primary" Command="{Binding SaveAndLaunchSettingsCommand, Mode=OneWay}" />
-            </StatusBarItem>
-            <StatusBarItem Grid.Column="3" Padding="0,0,4,0">
-                <ui:Button Content="{x:Static resources:Strings.Menu_Save}" Appearance="Primary" Command="{Binding SaveSettingsCommand, Mode=OneWay}" />
-            </StatusBarItem>
-            <StatusBarItem Grid.Column="4" Padding="0,0,0,0">
-                <ui:Button Content="{x:Static resources:Strings.Common_Close}" Command="{Binding CloseWindowCommand, Mode=OneWay}" />
-            </StatusBarItem>
-        </StatusBar>
+        <!-- Bottom action bar -->
+        <Border Grid.Row="2"
+                VerticalAlignment="Bottom"
+                Height="52"
+                Background="{DynamicResource ControlFillColorDefaultBrush}"
+                CornerRadius="12,12,0,0"
+                Padding="16,0">
+            <StatusBar x:Name="RootStatusBar"
+                       Background="Transparent"
+                       Padding="14,10"
+                       BorderThickness="0,1,0,0">
+                <StatusBar.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                        </Grid>
+                    </ItemsPanelTemplate>
+                </StatusBar.ItemsPanel>
+
+                <StatusBarItem Grid.Column="0" Margin="0,0,4,0">
+                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                        <ui:ToggleSwitch Background="{DynamicResource SystemAccentBrush}"
+                                         Foreground="{DynamicResource SystemAccentBrush}"
+                                         IsChecked="{Binding TestModeEnabled, Mode=TwoWay}" />
+                        <TextBlock Padding="10,0,0,0"
+                                   VerticalAlignment="Center"
+                                   FontSize="14"
+                                   Text="{x:Static resources:Strings.Menu_TestMode}" />
+                    </StackPanel>
+                </StatusBarItem>
+
+                <StatusBarItem Grid.Column="2" Padding="0,0,8,0">
+                    <ui:Button HorizontalAlignment="Center"
+                               Appearance="Primary"
+                               Background="{DynamicResource SystemAccentBrush}"
+                               Command="{Binding SaveAndLaunchSettingsCommand, Mode=OneWay}"
+                               Content="{x:Static resources:Strings.Menu_SaveAndLaunch}" />
+                </StatusBarItem>
+
+                <StatusBarItem Grid.Column="3" Padding="0,0,9,0">
+                    <ui:Button HorizontalAlignment="Center"
+                               Appearance="Primary"
+                               Background="{DynamicResource SystemAccentBrush}"
+                               Command="{Binding SaveSettingsCommand, Mode=OneWay}"
+                               Content="{x:Static resources:Strings.Menu_Save}" />
+                </StatusBarItem>
+
+                <StatusBarItem Grid.Column="4" Padding="0,0,8,0">
+                    <ui:Button HorizontalAlignment="Center"
+                               Appearance="Secondary"
+                               Command="{Binding CloseWindowCommand, Mode=OneWay}"
+                               Content="{x:Static resources:Strings.Common_Close}" />
+                </StatusBarItem>
+            </StatusBar>
+        </Border>
     </Grid>
 </base:WpfUiWindow>

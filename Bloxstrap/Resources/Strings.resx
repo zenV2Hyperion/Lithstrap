@@ -2231,4 +2231,184 @@ Close it and launch a new instance? Choosing No cancels this launch and leaves y
   <data name="Menu.Emotes.NoneFound" xml:space="preserve">
     <value>None of the emote textures could be restyled.</value>
   </data>
+  <data name="Menu.Sidebar.ContinuePlaying" xml:space="preserve">
+    <value>Continue Playing</value>
+  </data>
+  <data name="Menu.Sidebar.Browser" xml:space="preserve">
+    <value>Browser</value>
+  </data>
+  <data name="Menu.Sidebar.FastFlagSettings" xml:space="preserve">
+    <value>FastFlag Settings</value>
+  </data>
+  <data name="Menu.Sidebar.Global" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="Menu.Mods.Tab.PresetMod" xml:space="preserve">
+    <value>Preset Mod</value>
+  </data>
+  <data name="Menu.Mods.Tab.ModGenerator" xml:space="preserve">
+    <value>Mod Generator (BETA)</value>
+  </data>
+  <data name="Menu.Mods.FindMods.Title" xml:space="preserve">
+    <value>Find Mods</value>
+  </data>
+  <data name="Menu.Mods.FindMods.Description" xml:space="preserve">
+    <value>Search for mods on the Lithstrap GitHub repository.</value>
+  </data>
+  <data name="Menu.Mods.UIOverlays.Title" xml:space="preserve">
+    <value>UI Overlays</value>
+  </data>
+  <data name="Menu.Mods.UIOverlays.Description" xml:space="preserve">
+    <value>Configure UI overlays and Custom Crosshair overlay</value>
+  </data>
+  <data name="Menu.Mods.UIOverlays.Unavailable" xml:space="preserve">
+    <value>UI overlays are not available in this version of Lithstrap.</value>
+  </data>
+  <data name="Menu.Mods.ModGenerator.Unavailable" xml:space="preserve">
+    <value>The Mod Generator is not available in this version of Lithstrap.</value>
+  </data>
+  <data name="Enums.CursorType.Clean" xml:space="preserve">
+    <value>Clean</value>
+  </data>
+  <data name="Enums.CursorType.Crosshair" xml:space="preserve">
+    <value>Crosshair</value>
+  </data>
+  <data name="Enums.CursorType.Dot" xml:space="preserve">
+    <value>Dot</value>
+  </data>
+  <data name="Enums.CursorType.WhiteDot" xml:space="preserve">
+    <value>White dot</value>
+  </data>
+  <data name="Enums.CursorType.TinyDot" xml:space="preserve">
+    <value>Tiny dot</value>
+  </data>
+  <data name="Menu.Mods.Skybox.Title" xml:space="preserve">
+    <value>Skybox</value>
+  </data>
+  <data name="Menu.Mods.Skybox.Description" xml:space="preserve">
+    <value>Replace the in-game sky with a built-in preset or your own panorama image.</value>
+  </data>
+  <data name="Menu.Mods.Skybox.Preset" xml:space="preserve">
+    <value>Skybox preset</value>
+  </data>
+  <data name="Menu.Mods.Skybox.PresetDescription" xml:space="preserve">
+    <value>Pick a generated sky or load a custom panorama. Applied when Roblox launches.</value>
+  </data>
+  <data name="Menu.Mods.Skybox.CustomImage" xml:space="preserve">
+    <value>Custom skybox image</value>
+  </data>
+  <data name="Menu.Mods.Skybox.CustomImageDescription" xml:space="preserve">
+    <value>An equirectangular panorama works best. The image is split into the six cube faces on save.</value>
+  </data>
+  <data name="Menu.Mods.Skybox.ImageNone" xml:space="preserve">
+    <value>No image selected</value>
+  </data>
+  <data name="Menu.Mods.Skybox.ChooseImage" xml:space="preserve">
+    <value>Choose image</value>
+  </data>
+  <data name="Menu.Mods.Skybox.RemoveImage" xml:space="preserve">
+    <value>Remove image</value>
+  </data>
+  <data name="Menu.Mods.Crosshair.Title" xml:space="preserve">
+    <value>Crosshair overlay</value>
+  </data>
+  <data name="Menu.Mods.Crosshair.Description" xml:space="preserve">
+    <value>Draw a crosshair in the centre of the Roblox window while it is focused.</value>
+  </data>
+  <data name="Menu.Mods.Crosshair.Enable" xml:space="preserve">
+    <value>Enable crosshair overlay</value>
+  </data>
+  <data name="Menu.Mods.Crosshair.EnableDescription" xml:space="preserve">
+    <value>Shows the crosshair over the Roblox client only.</value>
+  </data>
+  <data name="Menu.Mods.Crosshair.Shape" xml:space="preserve">
+    <value>Shape</value>
+  </data>
+  <data name="Menu.Mods.Crosshair.Size" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Menu.Mods.Crosshair.Gap" xml:space="preserve">
+    <value>Gap</value>
+  </data>
+  <data name="Menu.Mods.Crosshair.Thickness" xml:space="preserve">
+    <value>Thickness</value>
+  </data>
+  <data name="Menu.Mods.Crosshair.Fill" xml:space="preserve">
+    <value>Fill colour</value>
+  </data>
+  <data name="Menu.Mods.Crosshair.Outline" xml:space="preserve">
+    <value>Outline colour</value>
+  </data>
+  <data name="Menu.Mods.Crosshair.OutlineThickness" xml:space="preserve">
+    <value>Outline thickness</value>
+  </data>
+  <data name="Menu.Mods.Crosshair.Opacity" xml:space="preserve">
+    <value>Opacity</value>
+  </data>
+  <data name="Menu.Mods.Crosshair.Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Menu.Mods.Crosshair.ShapeCross" xml:space="preserve">
+    <value>Cross</value>
+  </data>
+  <data name="Menu.Mods.Crosshair.ShapeDot" xml:space="preserve">
+    <value>Dot</value>
+  </data>
+  <data name="Menu.Mods.Crosshair.ShapeCircle" xml:space="preserve">
+    <value>Circle</value>
+  </data>
+  <data name="Menu.Mods.ModGenerator.Title" xml:space="preserve">
+    <value>Sprite generator</value>
+  </data>
+  <data name="Menu.Mods.ModGenerator.Description" xml:space="preserve">
+    <value>Generate a sprite sheet PNG from built-in shape presets and your own colours.</value>
+  </data>
+  <data name="Menu.Mods.ModGenerator.Preset" xml:space="preserve">
+    <value>Sprite preset</value>
+  </data>
+  <data name="Menu.Mods.ModGenerator.CellSize" xml:space="preserve">
+    <value>Cell size</value>
+  </data>
+  <data name="Menu.Mods.ModGenerator.Columns" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="Menu.Mods.ModGenerator.Rows" xml:space="preserve">
+    <value>Rows</value>
+  </data>
+  <data name="Menu.Mods.ModGenerator.Padding" xml:space="preserve">
+    <value>Padding</value>
+  </data>
+  <data name="Menu.Mods.ModGenerator.Scale" xml:space="preserve">
+    <value>Shape scale</value>
+  </data>
+  <data name="Menu.Mods.ModGenerator.Fill" xml:space="preserve">
+    <value>Fill colour</value>
+  </data>
+  <data name="Menu.Mods.ModGenerator.Accent" xml:space="preserve">
+    <value>Accent colour</value>
+  </data>
+  <data name="Menu.Mods.ModGenerator.Outline" xml:space="preserve">
+    <value>Outline colour</value>
+  </data>
+  <data name="Menu.Mods.ModGenerator.OutlineThickness" xml:space="preserve">
+    <value>Outline thickness</value>
+  </data>
+  <data name="Menu.Mods.ModGenerator.Transparent" xml:space="preserve">
+    <value>Transparent background</value>
+  </data>
+  <data name="Menu.Mods.ModGenerator.Background" xml:space="preserve">
+    <value>Background colour</value>
+  </data>
+  <data name="Menu.Mods.ModGenerator.Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Menu.Mods.ModGenerator.Export" xml:space="preserve">
+    <value>Export PNG</value>
+  </data>
+  <data name="Menu.Mods.ModGenerator.Exported" xml:space="preserve">
+    <value>Saved sprite sheet</value>
+  </data>
+  <data name="Menu.Mods.ModGenerator.Error" xml:space="preserve">
+    <value>Could not generate the sprite sheet with those settings.</value>
+  </data>
 </root>
